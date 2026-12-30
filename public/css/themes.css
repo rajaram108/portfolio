@@ -1,0 +1,823 @@
+/* ==========================================================================
+   MULTI-THEME SYSTEM — Orthogonal data-style + data-theme (Light & Dark)
+   Styles: classic | hacker | scifi | cyberpunk | luxury | aurora | brutalist
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   01 · HACKER TERMINAL (Phosphor Green Matrix + Monospace Accent)
+   -------------------------------------------------------------------------- */
+html[data-style="hacker"][data-theme="dark"] {
+  --bg: #030A06;
+  --bg-secondary: #06120B;
+  --surface: #081A10;
+  --navy: #E8FFF0;
+  --navy-soft: #9CEBB8;
+  --text-muted: #8ADBA6;
+  --text-subtle: #4EA870;
+  --teal: #22FF6E;
+  --teal-hover: #5BFF92;
+  --teal-soft: rgba(34, 255, 110, 0.14);
+  --sage: #185A32;
+  --sage-soft: rgba(34, 255, 110, 0.08);
+  --sage-tint: rgba(8, 26, 16, 0.92);
+  --border: #1A5C34;
+  --border-strong: rgba(34, 255, 110, 0.55);
+}
+html[data-style="hacker"][data-theme="light"] {
+  --bg: #F1FAF4;
+  --surface: #FFFFFF;
+  --navy: #072212;
+  --navy-soft: #1E4D31;
+  --text-muted: #2F5D41;
+  --text-subtle: #4F7F62;
+  --teal: #058C3B;
+  --teal-hover: #046E2E;
+  --teal-soft: rgba(5, 140, 59, 0.12);
+  --sage: #B7E4C7;
+  --sage-tint: #E5F6EB;
+  --border: rgba(5, 140, 59, 0.22);
+  --border-strong: rgba(5, 140, 59, 0.5);
+}
+html[data-style="hacker"] .hero-title,
+html[data-style="hacker"] .brand-logo,
+html[data-style="hacker"] .eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+html[data-style="hacker"] .hero-title .text-teal {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--teal);
+}
+html[data-style="hacker"][data-theme="dark"] .hero-section {
+  background:
+    radial-gradient(circle at 75% 40%, rgba(34, 255, 110, 0.12) 0%, transparent 45%),
+    linear-gradient(rgba(34, 255, 110, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 255, 110, 0.045) 1px, transparent 1px),
+    #030A06;
+  background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+}
+html[data-style="hacker"][data-theme="dark"] .btn-primary {
+  background: #22FF6E;
+  color: #031107;
+  box-shadow: 0 0 22px rgba(34, 255, 110, 0.32);
+}
+html[data-style="hacker"][data-theme="dark"] .stage-portrait-card {
+  border-color: #22FF6E;
+  border-radius: 10px;
+  box-shadow: 0 0 28px rgba(34, 255, 110, 0.22);
+}
+html[data-style="hacker"][data-theme="dark"] .stage-sphere {
+  background: radial-gradient(circle at 32% 30%, #A7FFC4 0%, #22FF6E 45%, #064D22 100%);
+  box-shadow: 0 0 26px rgba(34, 255, 110, 0.45);
+}
+html[data-style="hacker"][data-theme="dark"] .stage-orbit { border-color: rgba(34, 255, 110, 0.35); }
+html[data-style="hacker"][data-theme="dark"] .cube-face {
+  background: linear-gradient(135deg, rgba(34, 255, 110, 0.25), rgba(3, 14, 7, 0.92));
+  border-color: #22FF6E;
+}
+html[data-style="hacker"][data-theme="dark"] .floating-top-btn,
+html[data-style="hacker"][data-theme="dark"] .bio-tab.active,
+html[data-style="hacker"][data-theme="dark"] .filter-pill.active,
+html[data-style="hacker"][data-theme="dark"] .view-btn.active {
+  background: #22FF6E;
+  color: #031107;
+}
+
+/* --------------------------------------------------------------------------
+   02 · SCI-FI HOLOGRAPHIC (Electric Cyan + Violet Cosmos)
+   -------------------------------------------------------------------------- */
+html[data-style="scifi"][data-theme="dark"] {
+  --bg: #040B1A;
+  --bg-secondary: #08142C;
+  --surface: #0D1D3B;
+  --navy: #F4F9FF;
+  --navy-soft: #B9D1F2;
+  --text-muted: #B0C8E8;
+  --text-subtle: #7893BA;
+  --teal: #27E5EB;
+  --teal-hover: #70F7FC;
+  --teal-soft: rgba(39, 229, 235, 0.14);
+  --sage: #274870;
+  --sage-soft: rgba(139, 92, 246, 0.1);
+  --sage-tint: rgba(13, 29, 59, 0.9);
+  --border: #2A4C78;
+  --border-strong: rgba(39, 229, 235, 0.55);
+}
+html[data-style="scifi"][data-theme="light"] {
+  --bg: #F2F7FF;
+  --surface: #FFFFFF;
+  --navy: #0B1B3A;
+  --navy-soft: #284270;
+  --text-muted: #45608C;
+  --text-subtle: #6981A8;
+  --teal: #0082B8;
+  --teal-hover: #006694;
+  --teal-soft: rgba(0, 130, 184, 0.12);
+  --sage: #BFD8F5;
+  --sage-tint: #E8F2FF;
+  --border: rgba(11, 27, 58, 0.14);
+  --border-strong: rgba(109, 40, 217, 0.4);
+}
+html[data-style="scifi"] .hero-title {
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+html[data-style="scifi"][data-theme="dark"] .hero-section {
+  background:
+    radial-gradient(ellipse at 72% 48%, rgba(39, 229, 235, 0.22) 0%, transparent 40%),
+    radial-gradient(ellipse at 25% 82%, rgba(139, 92, 246, 0.22) 0%, transparent 42%),
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, #030916 0%, #071430 100%);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 100% 100%;
+}
+html[data-style="scifi"][data-theme="dark"] .stage-portrait-card {
+  border: 2px solid #27E5EB;
+  box-shadow: 0 0 38px rgba(39, 229, 235, 0.35), 0 0 60px rgba(139, 92, 246, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   03 · CYBERPUNK NEON (Synthwave Magenta + Electric Yellow)
+   -------------------------------------------------------------------------- */
+html[data-style="cyberpunk"][data-theme="dark"] {
+  --bg: #0D0618;
+  --bg-secondary: #150A28;
+  --surface: #1C0F34;
+  --navy: #FFF7FC;
+  --navy-soft: #E0C4EA;
+  --text-muted: #D2B2DF;
+  --text-subtle: #9E7BB0;
+  --teal: #FF2E97;
+  --teal-hover: #FF62B2;
+  --teal-soft: rgba(255, 46, 151, 0.15);
+  --sage: #4B2063;
+  --sage-soft: rgba(255, 230, 0, 0.08);
+  --sage-tint: rgba(28, 15, 52, 0.92);
+  --border: #4A2364;
+  --border-strong: rgba(255, 46, 151, 0.55);
+}
+html[data-style="cyberpunk"][data-theme="light"] {
+  --bg: #FDF4FA;
+  --surface: #FFFFFF;
+  --navy: #240A34;
+  --navy-soft: #562375;
+  --text-muted: #6C3A85;
+  --text-subtle: #8C5DA3;
+  --teal: #D61074;
+  --teal-hover: #B00C5F;
+  --teal-soft: rgba(214, 16, 116, 0.12);
+  --sage: #F3C4E0;
+  --sage-tint: #FCE8F3;
+  --border: rgba(86, 35, 117, 0.18);
+  --border-strong: rgba(214, 16, 116, 0.45);
+}
+html[data-style="cyberpunk"] .hero-title { font-style: italic; text-transform: uppercase; }
+html[data-style="cyberpunk"][data-theme="dark"] .hero-title .text-teal {
+  background: linear-gradient(120deg, #FF2E97 0%, #FFE600 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-style="cyberpunk"][data-theme="dark"] .hero-section {
+  background:
+    radial-gradient(circle at 75% 42%, rgba(255, 46, 151, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 18% 82%, rgba(255, 230, 0, 0.14) 0%, transparent 40%),
+    linear-gradient(135deg, #0D0618 0%, #1E0B36 60%, #120622 100%);
+}
+html[data-style="cyberpunk"][data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #FFE600 0%, #FFAE00 100%);
+  color: #14061F;
+  box-shadow: 0 8px 24px rgba(255, 230, 0, 0.3);
+}
+html[data-style="cyberpunk"][data-theme="dark"] .btn-primary:hover {
+  background: linear-gradient(135deg, #FFF266 0%, #FFE600 100%);
+}
+html[data-style="cyberpunk"][data-theme="dark"] .stage-portrait-card {
+  border-color: #FF2E97;
+  box-shadow: 0 0 32px rgba(255, 46, 151, 0.35);
+}
+html[data-style="cyberpunk"][data-theme="dark"] .stage-sphere {
+  background: radial-gradient(circle at 32% 30%, #FFF266 0%, #FF2E97 55%, #38064E 100%);
+}
+html[data-style="cyberpunk"][data-theme="dark"] .floating-top-btn,
+html[data-style="cyberpunk"][data-theme="dark"] .bio-tab.active,
+html[data-style="cyberpunk"][data-theme="dark"] .filter-pill.active,
+html[data-style="cyberpunk"][data-theme="dark"] .view-btn.active {
+  background: linear-gradient(135deg, #FF2E97, #FFE600);
+  color: #14061F;
+}
+
+/* --------------------------------------------------------------------------
+   04 · MINIMAL LUXURY (Warm Ivory + Champagne Gold / Obsidian Gold Dark)
+   -------------------------------------------------------------------------- */
+html[data-style="luxury"][data-theme="light"] {
+  --bg: #F9F6F0;
+  --surface: #FFFFFF;
+  --navy: #1E1A16;
+  --navy-soft: #4F453B;
+  --text-muted: #665B50;
+  --text-subtle: #8C8073;
+  --teal: #A67C2E;
+  --teal-hover: #8C6622;
+  --teal-soft: rgba(166, 124, 46, 0.12);
+  --sage: #E6D8BE;
+  --sage-soft: #EFE6D5;
+  --sage-tint: #F4EFE4;
+  --border: rgba(30, 26, 22, 0.12);
+  --border-strong: rgba(166, 124, 46, 0.45);
+}
+html[data-style="luxury"][data-theme="dark"] {
+  --bg: #12100E;
+  --bg-secondary: #1A1612;
+  --surface: #221D17;
+  --navy: #FAF5EB;
+  --navy-soft: #D6C9B6;
+  --text-muted: #C2B49F;
+  --text-subtle: #918471;
+  --teal: #D4AF61;
+  --teal-hover: #E5C886;
+  --teal-soft: rgba(212, 175, 97, 0.15);
+  --sage: #443929;
+  --sage-soft: rgba(212, 175, 97, 0.1);
+  --sage-tint: rgba(34, 29, 23, 0.92);
+  --border: #3E3427;
+  --border-strong: rgba(212, 175, 97, 0.5);
+}
+html[data-style="luxury"][data-theme="light"] .hero-section {
+  background: radial-gradient(circle at 80% 40%, rgba(230, 216, 190, 0.65) 0%, transparent 45%), #F9F6F0;
+}
+html[data-style="luxury"][data-theme="dark"] .hero-section {
+  background: radial-gradient(circle at 78% 42%, rgba(212, 175, 97, 0.14) 0%, transparent 44%), linear-gradient(135deg, #12100E 0%, #1C1813 100%);
+}
+html[data-style="luxury"][data-theme="dark"] .hero-title .text-teal {
+  background: linear-gradient(120deg, #E5C886 0%, #C59B43 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-style="luxury"][data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #D4AF61 0%, #B88B33 100%);
+  color: #16120D;
+  box-shadow: 0 8px 22px rgba(212, 175, 97, 0.28);
+}
+html[data-style="luxury"][data-theme="dark"] .floating-top-btn,
+html[data-style="luxury"][data-theme="dark"] .bio-tab.active,
+html[data-style="luxury"][data-theme="dark"] .filter-pill.active,
+html[data-style="luxury"][data-theme="dark"] .view-btn.active {
+  background: linear-gradient(135deg, #D4AF61, #B88B33);
+  color: #16120D;
+}
+
+/* --------------------------------------------------------------------------
+   05 · AURORA GLASS (Dreamy Twilight Teal + Indigo)
+   -------------------------------------------------------------------------- */
+html[data-style="aurora"][data-theme="dark"] {
+  --bg: #071124;
+  --bg-secondary: #0B1934;
+  --surface: #112447;
+  --navy: #F5F9FF;
+  --navy-soft: #C0D4F2;
+  --text-muted: #B2C6E6;
+  --text-subtle: #7B94BC;
+  --teal: #2DD4BF;
+  --teal-hover: #5EEAD4;
+  --teal-soft: rgba(45, 212, 191, 0.14);
+  --sage: #244775;
+  --sage-soft: rgba(99, 102, 241, 0.12);
+  --sage-tint: rgba(17, 36, 71, 0.88);
+  --border: #284A7A;
+  --border-strong: rgba(45, 212, 191, 0.5);
+}
+html[data-style="aurora"][data-theme="light"] {
+  --bg: #F1F6FF;
+  --surface: #FFFFFF;
+  --navy: #102145;
+  --navy-soft: #314875;
+  --text-muted: #4A618D;
+  --text-subtle: #6E82AB;
+  --teal: #0D9488;
+  --teal-hover: #0F766E;
+  --teal-soft: rgba(13, 148, 136, 0.12);
+  --sage: #C3DAFE;
+  --sage-tint: #EBF4FF;
+  --border: rgba(49, 72, 117, 0.15);
+  --border-strong: rgba(99, 102, 241, 0.4);
+}
+html[data-style="aurora"][data-theme="dark"] .hero-section {
+  background:
+    radial-gradient(ellipse at 25% 85%, rgba(45, 212, 191, 0.25) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 25%, rgba(99, 102, 241, 0.28) 0%, transparent 48%),
+    linear-gradient(135deg, #071124 0%, #0E1F40 100%);
+}
+html[data-style="aurora"][data-theme="dark"] .hero-title .text-teal {
+  background: linear-gradient(120deg, #5EEAD4 0%, #818CF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-style="aurora"][data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #2DD4BF 0%, #6366F1 100%);
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   06 · RETRO BRUTALIST (Bold Ink Borders + Vermilion + Hard Offset Shadows)
+   -------------------------------------------------------------------------- */
+html[data-style="brutalist"][data-theme="light"] {
+  --bg: #F6F0E3;
+  --surface: #FFFFFF;
+  --navy: #111111;
+  --navy-soft: #262626;
+  --text-muted: #3A3A3A;
+  --text-subtle: #595959;
+  --teal: #FF4D1C;
+  --teal-hover: #E03D10;
+  --teal-soft: rgba(255, 77, 28, 0.14);
+  --sage: #1D4ED8;
+  --sage-soft: #FDE68A;
+  --sage-tint: #FFF7E0;
+  --border: #111111;
+  --border-strong: #111111;
+}
+html[data-style="brutalist"][data-theme="dark"] {
+  --bg: #121212;
+  --bg-secondary: #1A1A1A;
+  --surface: #1F1F1F;
+  --navy: #FAF6EC;
+  --navy-soft: #DFDACD;
+  --text-muted: #CEC8BA;
+  --text-subtle: #9A9488;
+  --teal: #FF5B2E;
+  --teal-hover: #FF7B54;
+  --teal-soft: rgba(255, 91, 46, 0.16);
+  --sage: #FAF6EC;
+  --sage-soft: rgba(255, 91, 46, 0.15);
+  --sage-tint: #262626;
+  --border: #FAF6EC;
+  --border-strong: #FF5B2E;
+}
+html[data-style="brutalist"] .hero-title { text-transform: uppercase; letter-spacing: -0.03em; }
+html[data-style="brutalist"] .btn,
+html[data-style="brutalist"] .skill-card,
+html[data-style="brutalist"] .biodata-card,
+html[data-style="brutalist"] .circle-card,
+html[data-style="brutalist"] .contact-card-shell,
+html[data-style="brutalist"] .stage-portrait-card {
+  border-width: 2.5px !important;
+  border-color: var(--border) !important;
+  border-radius: 6px !important;
+  box-shadow: 4px 4px 0 var(--border) !important;
+}
+html[data-style="brutalist"] .btn-primary {
+  background: var(--teal) !important;
+  color: #FFFFFF !important;
+}
+html[data-style="brutalist"] .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--border) !important; }
+html[data-style="brutalist"][data-theme="dark"] .hero-title .text-teal {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #FF5B2E;
+}
+html[data-style="brutalist"][data-theme="light"] .hero-section {
+  background: radial-gradient(circle at 86% 42%, rgba(255, 77, 28, 0.16) 0%, transparent 28%), #F6F0E3;
+}
+html[data-style="brutalist"][data-theme="dark"] .hero-section {
+  background: radial-gradient(circle at 86% 42%, rgba(255, 91, 46, 0.16) 0%, transparent 28%), #121212;
+}
+
+/* Always keep A4 Bio Data print sheet clean white paper across every theme */
+@media print {
+  html[data-style], html[data-style] body {
+    background: #FFFFFF !important;
+    color: #112840 !important;
+    color-scheme: light !important;
+  }
+}
+
+/* ==========================================================================
+   SIGNATURE PER-THEME 3D OBJECTS, FRAMES, GLOWS & ANIMATIONS
+   Exact visual personality per theme (Pure 60fps GPU CSS, reduced-motion safe)
+   ========================================================================== */
+
+/* Shared keyframes */
+@keyframes termBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes holoPulse {
+  0%, 100% { box-shadow: 0 0 28px rgba(39, 229, 235, 0.35), 0 0 58px rgba(139, 92, 246, 0.22); }
+  50% { box-shadow: 0 0 42px rgba(39, 229, 235, 0.55), 0 0 80px rgba(139, 92, 246, 0.36); }
+}
+@keyframes auroraDrift {
+  0%, 100% { transform: translateZ(-22px) rotate(-4deg) translateY(0); }
+  50% { transform: translateZ(-12px) rotate(2deg) translateY(-10px); }
+}
+@keyframes scanSweep {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ── 01 · HACKER TERMINAL (Reference-Accurate Custom HUD & Bg) ────────── */
+html[data-style="hacker"][data-theme="dark"] .site-header {
+  background: rgba(3, 10, 6, 0.88);
+  border-bottom: 1px solid rgba(34, 255, 110, 0.35);
+  box-shadow: 0 4px 24px rgba(34, 255, 110, 0.08);
+}
+html[data-style="hacker"][data-theme="dark"] .theme-toggle {
+  border-radius: 6px;
+  border-color: #22FF6E;
+  color: #22FF6E;
+  background: rgba(3, 18, 9, 0.9);
+  box-shadow: 0 0 12px rgba(34, 255, 110, 0.18);
+}
+html[data-style="hacker"][data-theme="dark"] .hero-section {
+  background:
+    linear-gradient(125deg, rgba(3, 10, 6, 0.72) 0%, rgba(3, 10, 6, 0.5) 55%, rgba(3, 10, 6, 0.65) 100%),
+    url('../assets/hacker-bg.jpg') center / cover no-repeat,
+    #030A06;
+  border-bottom: 1px solid rgba(34, 255, 110, 0.32);
+}
+html[data-style="hacker"] .eyebrow {
+  color: var(--teal);
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(34, 255, 110, 0.25);
+}
+html[data-style="hacker"] .eyebrow-line {
+  width: 56px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--teal), transparent);
+}
+html[data-style="hacker"] .hero-subtitle,
+html[data-style="hacker"] .hero-desc {
+  font-family: var(--font-mono);
+}
+html[data-style="hacker"] .hero-title .text-teal::after {
+  content: '';
+  display: inline-block;
+  width: 0.58em;
+  height: 0.13em;
+  margin-left: 0.16em;
+  vertical-align: -0.04em;
+  background: var(--teal);
+  box-shadow: 0 0 14px var(--teal);
+  animation: termBlink 1s steps(1) infinite;
+}
+/* Square terminal-key social icons matching reference */
+html[data-style="hacker"] .social-mini {
+  border-radius: 7px;
+  border-color: rgba(34, 255, 110, 0.42);
+  background: rgba(5, 22, 12, 0.85);
+  color: #E8FFF0;
+}
+html[data-style="hacker"][data-theme="light"] .social-mini {
+  background: #FFFFFF;
+  color: #072212;
+  border-color: rgba(5, 140, 59, 0.45);
+}
+html[data-style="hacker"] .social-mini:hover {
+  background: var(--teal);
+  color: #031107;
+  box-shadow: 0 0 16px rgba(34, 255, 110, 0.45);
+}
+html[data-style="hacker"] .btn {
+  border-radius: 7px;
+  font-family: var(--font-mono);
+}
+html[data-style="hacker"][data-theme="dark"] .btn-outline {
+  border-color: rgba(34, 255, 110, 0.65);
+  color: #E8FFF0;
+  background: rgba(3, 18, 9, 0.55);
+}
+html[data-style="hacker"][data-theme="dark"] .btn-outline:hover {
+  background: rgba(34, 255, 110, 0.14);
+  border-color: #22FF6E;
+  box-shadow: 0 0 16px rgba(34, 255, 110, 0.25);
+}
+/* HUD Targeting Portrait Frame + Slanted Stripes + Terminal Dots */
+html[data-style="hacker"] .stage-portrait-card {
+  border-radius: 4px;
+  border: 2px solid var(--teal);
+  box-shadow: 0 0 32px rgba(34, 255, 110, 0.22), inset 0 0 18px rgba(34, 255, 110, 0.1);
+}
+html[data-style="hacker"] .stage-backdrop {
+  inset: 2% 9% 2% 9%;
+  border-radius: 2px;
+  background: transparent;
+  border: 1px solid rgba(34, 255, 110, 0.28);
+  box-shadow: none;
+}
+/* Bold L-shaped corner brackets */
+html[data-style="hacker"] .stage-backdrop::before,
+html[data-style="hacker"] .stage-backdrop::after {
+  content: '';
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 3.5px solid var(--teal);
+  filter: drop-shadow(0 0 6px rgba(34, 255, 110, 0.6));
+}
+html[data-style="hacker"] .stage-backdrop::before {
+  top: -5px; left: -5px;
+  border-right: none; border-bottom: none;
+}
+html[data-style="hacker"] .stage-backdrop::after {
+  bottom: -5px; right: -5px;
+  border-left: none; border-top: none;
+}
+/* Slanted neon green caution stripes under portrait */
+html[data-style="hacker"] .hero-stage::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  bottom: 0;
+  width: 112px;
+  height: 9px;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--teal) 0px,
+    var(--teal) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  opacity: 0.85;
+  filter: drop-shadow(0 0 6px rgba(34, 255, 110, 0.55));
+  pointer-events: none;
+}
+/* Two tiny glowing square HUD nodes bottom-right */
+html[data-style="hacker"] .hero-stage::before {
+  content: '';
+  position: absolute;
+  right: 12%;
+  bottom: 1px;
+  width: 7px;
+  height: 7px;
+  background: var(--teal);
+  box-shadow: 12px 0 0 var(--teal), 0 0 8px var(--teal);
+  opacity: 0.9;
+  pointer-events: none;
+}
+html[data-style="hacker"] .portrait-shine {
+  background: linear-gradient(180deg, transparent 0%, rgba(34, 255, 110, 0.16) 50%, transparent 100%);
+  height: 40%;
+  animation: scanSweep 4.2s linear infinite;
+}
+html[data-style="hacker"] .stage-glass-card {
+  border-radius: 6px;
+  border: 1.5px solid var(--teal);
+  font-family: var(--font-mono);
+  background: rgba(3, 14, 7, 0.92);
+  color: #C8FFDA;
+  box-shadow: 0 0 22px rgba(34, 255, 110, 0.24);
+}
+html[data-style="hacker"][data-theme="light"] .stage-glass-card {
+  background: rgba(255, 255, 255, 0.96);
+  color: #072212;
+}
+html[data-style="hacker"] .pulse-dot {
+  border-radius: 2px;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(34, 255, 110, 0.2);
+}
+html[data-style="hacker"] .stage-orbit { display: none; }
+/* Floating 3D wireframe cube in Hacker mode */
+html[data-style="hacker"][data-theme="dark"] .cube-face {
+  background: rgba(3, 20, 10, 0.42);
+  border: 1.5px solid #22FF6E;
+  border-radius: 4px;
+  box-shadow: inset 0 0 10px rgba(34, 255, 110, 0.18), 0 0 12px rgba(34, 255, 110, 0.28);
+}
+html[data-style="hacker"] .hero-highlights {
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  border-color: rgba(34, 255, 110, 0.4);
+  background: rgba(3, 16, 8, 0.78);
+}
+html[data-style="hacker"][data-theme="light"] .hero-highlights {
+  background: rgba(255, 255, 255, 0.9);
+}
+/* Consistent green terminal glow across all cards */
+html[data-style="hacker"][data-theme="dark"] .skill-card,
+html[data-style="hacker"][data-theme="dark"] .biodata-card,
+html[data-style="hacker"][data-theme="dark"] .circle-surface,
+html[data-style="hacker"][data-theme="dark"] .contact-card-shell {
+  background: rgba(6, 20, 11, 0.86);
+  border-color: rgba(34, 255, 110, 0.28);
+}
+html[data-style="hacker"][data-theme="dark"] .skill-card:hover {
+  border-color: #22FF6E;
+  box-shadow: 0 0 22px rgba(34, 255, 110, 0.2);
+}
+html[data-style="hacker"][data-theme="dark"] .skill-icon {
+  background: rgba(34, 255, 110, 0.1);
+  border-color: rgba(34, 255, 110, 0.35);
+  color: #22FF6E;
+}
+html[data-style="hacker"][data-theme="dark"] .skill-card:hover .skill-icon {
+  background: #22FF6E;
+  color: #031107;
+}
+html[data-style="hacker"][data-theme="dark"] .site-footer {
+  background: #020804;
+  border-top-color: rgba(34, 255, 110, 0.28);
+}
+
+/* ── 02 · SCI-FI HOLOGRAPHIC ──────────────────────────────────────────── */
+html[data-style="scifi"] .stage-portrait-card {
+  clip-path: polygon(10% 0, 90% 0, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0 90%, 0 10%);
+  border-radius: 0;
+  animation: holoPulse 4s ease-in-out infinite;
+}
+html[data-style="scifi"] .stage-backdrop {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(39, 229, 235, 0.14) 0%, rgba(139, 92, 246, 0.08) 45%, transparent 72%);
+  border: 1.5px dashed rgba(39, 229, 235, 0.32);
+  box-shadow: none;
+}
+/* Glowing hologram pedestal ellipse under portrait */
+html[data-style="scifi"] .stage-backdrop::after {
+  content: '';
+  position: absolute;
+  left: 8%; right: 8%; bottom: -8%;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(39, 229, 235, 0.65) 0%, rgba(39, 229, 235, 0.12) 55%, transparent 76%);
+  filter: blur(2px);
+}
+html[data-style="scifi"] .stage-orbit {
+  border-width: 10px;
+  border-color: rgba(39, 229, 235, 0.52);
+  box-shadow: 0 0 28px rgba(39, 229, 235, 0.45), inset 0 0 18px rgba(139, 92, 246, 0.35);
+}
+html[data-style="scifi"] .stage-glass-card {
+  border: 1.5px solid rgba(39, 229, 235, 0.55);
+  box-shadow: 0 0 24px rgba(39, 229, 235, 0.25), inset 0 0 12px rgba(139, 92, 246, 0.15);
+}
+html[data-style="scifi"] .hero-highlights {
+  border-color: rgba(39, 229, 235, 0.4);
+  box-shadow: 0 0 24px rgba(39, 229, 235, 0.12);
+}
+
+/* ── 03 · CYBERPUNK NEON ──────────────────────────────────────────────── */
+html[data-style="cyberpunk"] .stage-portrait-card {
+  clip-path: polygon(8% 0, 100% 0, 100% 92%, 92% 100%, 0 100%, 0 8%);
+  border-radius: 0;
+  border: 2.5px solid #FF2E97;
+  box-shadow: 0 0 28px rgba(255, 46, 151, 0.45), 6px 6px 0 rgba(255, 230, 0, 0.65);
+}
+html[data-style="cyberpunk"] .stage-backdrop {
+  transform: translateZ(-22px) rotate(-6deg);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 46, 151, 0.2), rgba(255, 230, 0, 0.12));
+  border: 1.5px solid rgba(255, 230, 0, 0.5);
+}
+html[data-style="cyberpunk"] .stage-glass-card {
+  transform: translateZ(85px) skewX(-6deg);
+  border: 2px solid #FFE600;
+  border-radius: 6px;
+  background: rgba(18, 6, 34, 0.92);
+  color: #FFE600;
+  box-shadow: 0 0 20px rgba(255, 230, 0, 0.28);
+}
+html[data-style="cyberpunk"] .stage-glass-card strong { color: #FFFFFF; }
+html[data-style="cyberpunk"] .pulse-dot { background: #FFE600; box-shadow: 0 0 0 4px rgba(255, 230, 0, 0.28); border-radius: 2px; }
+html[data-style="cyberpunk"] .cube-face {
+  background: linear-gradient(135deg, rgba(255, 46, 151, 0.35), rgba(255, 230, 0, 0.28));
+  border-color: #FFE600;
+}
+html[data-style="cyberpunk"] .stage-orbit { border-color: rgba(255, 46, 151, 0.45); }
+
+/* ── 04 · MINIMAL LUXURY ──────────────────────────────────────────────── */
+html[data-style="luxury"] .stage-orbit {
+  border-width: 2px;
+  border-color: var(--teal);
+  box-shadow: none;
+  opacity: 0.72;
+  width: 118%;
+  height: 112%;
+  top: -6%;
+  left: -9%;
+  transform: rotateZ(0deg) translateZ(12px);
+  animation: orbitFloat 9s ease-in-out infinite;
+}
+html[data-style="luxury"] .stage-backdrop {
+  border-radius: 30px;
+  background: linear-gradient(145deg, rgba(230, 216, 190, 0.52), rgba(255, 255, 255, 0.65));
+  border: 1px solid rgba(166, 124, 46, 0.28);
+}
+html[data-style="luxury"][data-theme="dark"] .stage-backdrop {
+  background: linear-gradient(145deg, rgba(212, 175, 97, 0.14), rgba(18, 16, 14, 0.88));
+  border-color: rgba(212, 175, 97, 0.32);
+}
+html[data-style="luxury"] .stage-portrait-card {
+  border-color: rgba(166, 124, 46, 0.45);
+  box-shadow: 0 24px 54px rgba(30, 26, 22, 0.16);
+}
+html[data-style="luxury"] .cube-face {
+  background: linear-gradient(135deg, rgba(255, 250, 240, 0.92), rgba(212, 175, 97, 0.52));
+  border-color: rgba(166, 124, 46, 0.45);
+}
+html[data-style="luxury"] .stage-sphere {
+  background: radial-gradient(circle at 32% 30%, #FFF9EC 0%, #D4AF61 55%, #7C5C1E 100%);
+  box-shadow: 0 14px 28px rgba(166, 124, 46, 0.25);
+}
+html[data-style="luxury"] .pulse-dot { width: 12px; height: 4px; border-radius: 2px; box-shadow: none; }
+
+/* ── 05 · AURORA GLASS ────────────────────────────────────────────────── */
+html[data-style="aurora"] .stage-backdrop {
+  border-radius: 32px;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.22), rgba(99, 102, 241, 0.24));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  animation: auroraDrift 7s ease-in-out infinite;
+}
+html[data-style="aurora"] .stage-portrait-card {
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 28px 64px rgba(7, 17, 36, 0.55), 0 0 36px rgba(45, 212, 191, 0.28), 0 0 56px rgba(99, 102, 241, 0.22);
+}
+html[data-style="aurora"] .stage-orbit {
+  border-width: 8px;
+  border-color: rgba(99, 102, 241, 0.42);
+  box-shadow: 0 0 30px rgba(45, 212, 191, 0.32);
+}
+html[data-style="aurora"] .stage-sphere {
+  background: radial-gradient(circle at 30% 30%, #A7F3D0 0%, #2DD4BF 48%, #4338CA 100%);
+  box-shadow: 0 0 30px rgba(45, 212, 191, 0.45);
+}
+html[data-style="aurora"] .stage-glass-card {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(94, 234, 212, 0.45);
+  box-shadow: 0 16px 36px rgba(7, 17, 36, 0.45), 0 0 20px rgba(99, 102, 241, 0.2);
+}
+
+/* ── 06 · RETRO BRUTALIST ─────────────────────────────────────────────── */
+html[data-style="brutalist"] .eyebrow {
+  padding: 0.28rem 0.65rem;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: 3px 3px 0 var(--border);
+}
+html[data-style="brutalist"] .eyebrow-line { display: none; }
+html[data-style="brutalist"] .hero-title .text-teal {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.14em;
+  background: var(--teal);
+  color: #FFFFFF;
+  transform: rotate(-1.5deg);
+  margin-top: 0.08em;
+}
+html[data-style="brutalist"] .stage-backdrop {
+  border-radius: 6px;
+  background: #1D4ED8;
+  border: 3px solid var(--border);
+  box-shadow: 8px 8px 0 var(--border);
+  transform: translateZ(-18px) translate(-10px, 10px);
+}
+html[data-style="brutalist"] .stage-sphere {
+  background: #FF4D1C;
+  box-shadow: none;
+  border: 2.5px solid var(--border);
+  animation: sphereBob 6s ease-in-out infinite;
+}
+html[data-style="brutalist"] .stage-sphere-sm {
+  background: #FDE68A;
+  border: 2px solid var(--border);
+  box-shadow: none;
+}
+html[data-style="brutalist"] .stage-orbit { display: none; }
+html[data-style="brutalist"] .stage-glass-card {
+  border-radius: 6px;
+  border: 2.5px solid var(--border);
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: 4px 4px 0 var(--border);
+  font-weight: 700;
+}
+html[data-style="brutalist"] .pulse-dot { background: var(--teal); box-shadow: none; }
+html[data-style="brutalist"] .cube-face {
+  border-radius: 4px;
+  background: #FDE68A;
+  border: 2.5px solid #111111;
+  box-shadow: none;
+}
+html[data-style="brutalist"] .hero-highlights {
+  border: 2.5px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+/* Reduced motion safety across all theme animations */
+@media (prefers-reduced-motion: reduce) {
+  html[data-style] .hero-title .text-teal::after,
+  html[data-style] .portrait-shine,
+  html[data-style] .stage-portrait-card,
+  html[data-style] .stage-backdrop {
+    animation: none !important;
+  }
+}

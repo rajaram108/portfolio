@@ -1,0 +1,427 @@
+/* ==========================================================================
+   RETRO BRUTALIST THEME — "06 RETRO BRUTALIST"
+   Strictly isolated to <html data-style="brutalist">.
+   Replaces ALL old floating spheres / cube / orbit ring with bold geometric
+   Neo-Brutalist objects: vermilion circle, dot matrix, diagonal stripes,
+   hard-offset framed portrait, and crisp ink shadows.
+   ========================================================================== */
+
+/* ── 1. Tokens (Flagship Light: Cream Paper + Ink + Vermilion) ─────────── */
+html[data-style="brutalist"],
+html[data-style="brutalist"][data-theme="light"] {
+  color-scheme: light;
+
+  --br-bg: #F5EFE4;
+  --br-bg-2: #EDE5D6;
+  --br-surface: #FFFBF2;
+  --br-ink: #111111;
+  --br-ink-2: #2A2A2A;
+  --br-muted: #524E47;
+  --br-accent: #FF4D24;
+  --br-accent-hover: #E63E17;
+  --br-blue: #1D4ED8;
+  --br-shadow: 4px 4px 0 #111111;
+  --br-shadow-lg: 6px 6px 0 #111111;
+
+  --bg: var(--br-bg);
+  --bg-secondary: var(--br-bg-2);
+  --surface: var(--br-surface);
+  --navy: var(--br-ink);
+  --navy-soft: var(--br-ink-2);
+  --text-muted: var(--br-ink-2);
+  --text-subtle: var(--br-muted);
+  --teal: var(--br-accent);
+  --teal-hover: var(--br-accent-hover);
+  --teal-soft: rgba(255, 77, 36, 0.14);
+  --sage: var(--br-blue);
+  --sage-soft: rgba(29, 78, 216, 0.1);
+  --sage-tint: #EFE8DA;
+  --border: #111111;
+  --border-strong: #111111;
+  --radius-card: 6px;
+}
+
+/* Dark Alternate (Charcoal Neo-Brutalist) */
+html[data-style="brutalist"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --br-bg: #141414;
+  --br-bg-2: #1C1C1C;
+  --br-surface: #202020;
+  --br-ink: #F5EFE4;
+  --br-ink-2: #E2D9C9;
+  --br-muted: #A9A091;
+  --br-accent: #FF5733;
+  --br-accent-hover: #FF6E4F;
+  --br-blue: #3B82F6;
+  --br-shadow: 4px 4px 0 #F5EFE4;
+  --br-shadow-lg: 6px 6px 0 #F5EFE4;
+
+  --bg: var(--br-bg);
+  --bg-secondary: var(--br-bg-2);
+  --surface: var(--br-surface);
+  --navy: var(--br-ink);
+  --navy-soft: var(--br-ink-2);
+  --text-muted: var(--br-ink-2);
+  --text-subtle: var(--br-muted);
+  --teal: var(--br-accent);
+  --teal-hover: var(--br-accent-hover);
+  --teal-soft: rgba(255, 87, 51, 0.18);
+  --sage: var(--br-blue);
+  --sage-soft: rgba(59, 130, 246, 0.16);
+  --sage-tint: #262626;
+  --border: #F5EFE4;
+  --border-strong: #F5EFE4;
+  --radius-card: 6px;
+}
+
+/* ── 2. Typography (Ultra-Bold Grotesque Display) ──────────────────────── */
+html[data-style="brutalist"] body {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--br-bg);
+  color: var(--br-ink);
+}
+html[data-style="brutalist"] .brand-logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  color: var(--br-ink);
+  letter-spacing: -0.025em;
+}
+html[data-style="brutalist"] .brand-dot {
+  color: var(--br-accent);
+}
+html[data-style="brutalist"] .hero-title {
+  font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.35rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: var(--br-ink);
+}
+/* Bold Vermilion Highlight Strip behind Name */
+html[data-style="brutalist"] .hero-title .text-teal {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.18em;
+  background: var(--br-accent);
+  color: #111111;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  transform: skewX(-6deg) rotate(-1.2deg);
+  box-shadow: 4px 4px 0 var(--br-ink);
+  margin-top: 0.12em;
+}
+html[data-style="brutalist"] .hero-title .text-navy {
+  color: #111111;
+}
+html[data-style="brutalist"] .hero-subtitle {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  color: var(--br-ink);
+}
+html[data-style="brutalist"] .section-title,
+html[data-style="brutalist"] .section-title-sm {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+/* ── 3. Hide Soft Ambient Orbs (Zero Glow in Brutalist) ────────────────── */
+html[data-style="brutalist"] .bg-orb {
+  display: none !important;
+}
+
+/* ── 4. Header with Bold Rule & Hard-Shadow CTA ────────────────────────── */
+html[data-style="brutalist"] .site-header {
+  background: var(--br-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 2.5px solid var(--br-ink);
+  box-shadow: none;
+}
+html[data-style="brutalist"] .nav-link {
+  font-weight: 700;
+  color: var(--br-ink);
+}
+html[data-style="brutalist"] .nav-link:hover {
+  color: var(--br-accent);
+}
+html[data-style="brutalist"] .nav-cta {
+  background: var(--br-accent);
+  color: #111111;
+  border: 2.5px solid var(--br-ink);
+  border-radius: 6px;
+  box-shadow: var(--br-shadow);
+  font-weight: 800;
+}
+html[data-style="brutalist"] .nav-cta:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--br-ink);
+}
+html[data-style="brutalist"] .theme-toggle {
+  border: 2px solid var(--br-ink);
+  background: var(--br-surface);
+  color: var(--br-ink);
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 var(--br-ink);
+}
+
+/* ── 5. Hero Section — Cream Paper + Dot Matrix + Diagonal Stripes ─────── */
+html[data-style="brutalist"] .hero-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--br-bg);
+  border-bottom: 2.5px solid var(--br-ink);
+}
+/* 3x5 Dot Matrix top-right */
+html[data-style="brutalist"] .hero-section::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 68px;
+  height: 112px;
+  background-image: radial-gradient(circle, var(--br-ink) 3px, transparent 3.5px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 1;
+}
+/* Bold Diagonal Black Stripes bottom-right */
+html[data-style="brutalist"] .hero-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 170px;
+  height: 140px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--br-ink) 0px,
+    var(--br-ink) 6px,
+    transparent 6px,
+    transparent 18px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── 6. REMOVE ALL OLD 3D OBJECTS (Spheres, Cube, Orbit Ring) ──────────── */
+html[data-style="brutalist"] .stage-sphere,
+html[data-style="brutalist"] .stage-sphere-sm,
+html[data-style="brutalist"] .cube-wrapper,
+html[data-style="brutalist"] .stage-orbit,
+html[data-style="brutalist"] .pulse-dot,
+html[data-style="brutalist"] .hero-particles {
+  display: none !important;
+}
+
+/* ── 7. SIGNATURE BRUTALIST OBJECTS (Vermilion Circle & Corner Block) ──── */
+/* Solid Vermilion Circle behind right side of portrait */
+html[data-style="brutalist"] .stage-backdrop {
+  inset: auto;
+  top: 10%;
+  right: -24%;
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--br-accent);
+  border: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transform: none;
+  animation: none;
+  pointer-events: none;
+}
+/* Bold Vermilion Corner Rectangle bottom-left of portrait */
+html[data-style="brutalist"] .stage-backdrop::before {
+  content: "";
+  position: absolute;
+  bottom: -22%;
+  left: -76%;
+  width: 52%;
+  height: 30%;
+  border-radius: 0;
+  background: var(--br-accent);
+  border: 2.5px solid var(--br-ink);
+  box-shadow: var(--br-shadow);
+}
+
+/* Portrait Card — Hard Ink Border + Double Offset Print Frame */
+html[data-style="brutalist"] .stage-portrait-card {
+  border-radius: 2px;
+  border: 3px solid var(--br-ink);
+  background: var(--br-blue);
+  box-shadow:
+    -10px 10px 0 var(--br-surface),
+    -13px 13px 0 var(--br-ink),
+    10px 10px 0 var(--br-ink);
+}
+html[data-style="brutalist"] .portrait-shine {
+  display: none;
+}
+
+/* Floating "Ideas in motion" Brutalist Callout Card */
+html[data-style="brutalist"] .stage-glass-card {
+  top: 24%;
+  right: -12%;
+  border-radius: 8px;
+  background: var(--br-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 2.5px solid var(--br-ink);
+  color: var(--br-ink);
+  box-shadow: var(--br-shadow);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  padding: 0.7rem 1rem;
+  animation: none;
+}
+
+/* ── 8. Brutalist Hard-Shadow Buttons & Social Keys ────────────────────── */
+html[data-style="brutalist"] .btn {
+  border-radius: 5px;
+  border: 2.5px solid var(--br-ink);
+  box-shadow: var(--br-shadow);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+html[data-style="brutalist"] .btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--br-ink);
+}
+html[data-style="brutalist"] .btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--br-ink);
+}
+html[data-style="brutalist"] .btn-primary {
+  background: var(--br-accent);
+  color: #111111;
+}
+html[data-style="brutalist"] .btn-primary:hover {
+  background: var(--br-accent-hover);
+  color: #111111;
+}
+html[data-style="brutalist"] .btn-outline {
+  background: var(--br-surface);
+  color: var(--br-ink);
+}
+html[data-style="brutalist"] .btn-outline:hover {
+  background: var(--br-ink);
+  color: var(--br-surface);
+}
+html[data-style="brutalist"] .social-mini {
+  border-radius: 7px;
+  border: 2px solid var(--br-ink);
+  background: var(--br-surface);
+  color: var(--br-ink);
+  box-shadow: 2px 2px 0 var(--br-ink);
+}
+html[data-style="brutalist"] .social-mini:hover {
+  background: var(--br-accent);
+  color: #111111;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--br-ink);
+}
+
+/* ── 9. Sections, Cards, Tabs, Inputs, Footer & Floating Top Button ────── */
+html[data-style="brutalist"] .biodata-card,
+html[data-style="brutalist"] .skill-card,
+html[data-style="brutalist"] .contact-card-shell,
+html[data-style="brutalist"] .modal-card,
+html[data-style="brutalist"] .circle-card,
+html[data-style="brutalist"] .circle-surface {
+  background: var(--br-surface);
+  border: 2.5px solid var(--br-ink);
+  border-radius: 6px;
+  box-shadow: var(--br-shadow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-style="brutalist"] .skill-card:hover,
+html[data-style="brutalist"] .circle-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--br-shadow-lg);
+}
+html[data-style="brutalist"] .bio-tab,
+html[data-style="brutalist"] .filter-pill,
+html[data-style="brutalist"] .view-btn {
+  border: 2px solid var(--br-ink);
+  border-radius: 5px;
+  font-weight: 700;
+}
+html[data-style="brutalist"] .bio-tab.active,
+html[data-style="brutalist"] .filter-pill.active,
+html[data-style="brutalist"] .view-btn.active {
+  background: var(--br-accent);
+  color: #111111;
+  box-shadow: 2px 2px 0 var(--br-ink);
+}
+html[data-style="brutalist"] .gallery-item,
+html[data-style="brutalist"] .gallery-tile {
+  border: 2.5px solid var(--br-ink);
+  border-radius: 4px;
+  box-shadow: var(--br-shadow);
+}
+html[data-style="brutalist"] input,
+html[data-style="brutalist"] textarea,
+html[data-style="brutalist"] select {
+  background: var(--br-surface);
+  border: 2px solid var(--br-ink);
+  border-radius: 4px;
+  color: var(--br-ink);
+}
+html[data-style="brutalist"] .site-footer {
+  background: #111111;
+  color: #F5EFE4;
+  border-top: 3px solid var(--br-accent);
+}
+html[data-style="brutalist"] .floating-top-btn {
+  background: var(--br-accent);
+  color: #111111;
+  border: 2.5px solid var(--br-ink);
+  border-radius: 6px;
+  box-shadow: var(--br-shadow);
+}
+
+/* Mobile Polish */
+@media (max-width: 768px) {
+  html[data-style="brutalist"] .hero-section::before,
+  html[data-style="brutalist"] .hero-section::after {
+    opacity: 0.35;
+    transform: scale(0.7);
+    transform-origin: top right;
+  }
+  html[data-style="brutalist"] .hero-section::after {
+    transform-origin: bottom right;
+  }
+  html[data-style="brutalist"] .stage-backdrop {
+    right: -12%;
+    width: 68%;
+  }
+  html[data-style="brutalist"] .stage-backdrop::before {
+    display: none;
+  }
+  html[data-style="brutalist"] .stage-glass-card {
+    right: 2%;
+    top: 8%;
+  }
+}
+
+/* Print Protection */
+@media print {
+  html[data-style="brutalist"] body,
+  html[data-style="brutalist"] #a4BiodataSheet {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+  html[data-style="brutalist"] .hero-section::before,
+  html[data-style="brutalist"] .hero-section::after,
+  html[data-style="brutalist"] .stage-backdrop,
+  html[data-style="brutalist"] .floating-top-btn {
+    display: none !important;
+  }
+}

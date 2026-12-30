@@ -1,0 +1,377 @@
+/* ==========================================================================
+   HACKER TERMINAL / CYBER MATRIX THEME (Strictly Isolated)
+   Activates ONLY when <html data-style="hacker"> is active.
+   Leaves all other themes (classic, scifi, cyberpunk, luxury, aurora, brutalist)
+   100% untouched.
+   ========================================================================== */
+
+/* ── 1. Design Tokens (Dark Primary) ───────────────────────────────────── */
+html[data-style="hacker"][data-theme="dark"] {
+  color-scheme: dark;
+  --hk-bg: #030806;
+  --hk-bg-2: #07130F;
+  --hk-surface: #0C1D16;
+  --hk-green: #00FF88;
+  --hk-mint: #64FFBA;
+  --hk-teal: #00D9C0;
+  --hk-border: #1B6948;
+  --hk-text: #F0FFF7;
+  --hk-text-2: #A3B8AE;
+  --hk-muted: #60796B;
+
+  /* Map seamlessly into shared system tokens */
+  --bg: var(--hk-bg);
+  --bg-secondary: var(--hk-bg-2);
+  --surface: var(--hk-surface);
+  --navy: var(--hk-text);
+  --navy-soft: var(--hk-text-2);
+  --text-muted: var(--hk-text-2);
+  --text-subtle: var(--hk-muted);
+  --teal: var(--hk-green);
+  --teal-hover: var(--hk-mint);
+  --teal-soft: rgba(0, 255, 136, 0.12);
+  --sage: var(--hk-border);
+  --sage-soft: rgba(0, 255, 136, 0.08);
+  --sage-tint: rgba(12, 29, 22, 0.92);
+  --border: var(--hk-border);
+  --border-strong: rgba(0, 255, 136, 0.65);
+
+  --hk-font-hero: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --hk-font-head: 'Space Grotesk', 'Inter', sans-serif;
+  --hk-font-body: 'Inter', -apple-system, sans-serif;
+  --hk-font-term: 'Fira Code', ui-monospace, monospace;
+  --hk-font-label: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* Crisp Light Hacker Variant */
+html[data-style="hacker"][data-theme="light"] {
+  --hk-bg: #F0FAF4;
+  --hk-bg-2: #E4F5EC;
+  --hk-surface: #FFFFFF;
+  --hk-green: #008A4B;
+  --hk-mint: #046C3C;
+  --hk-teal: #007A6E;
+  --hk-border: rgba(0, 138, 75, 0.3);
+  --hk-text: #062115;
+  --hk-text-2: #244F3C;
+  --hk-muted: #4C7563;
+
+  --bg: var(--hk-bg);
+  --bg-secondary: var(--hk-bg-2);
+  --surface: var(--hk-surface);
+  --navy: var(--hk-text);
+  --navy-soft: var(--hk-text-2);
+  --text-muted: var(--hk-text-2);
+  --text-subtle: var(--hk-muted);
+  --teal: var(--hk-green);
+  --teal-hover: var(--hk-mint);
+  --teal-soft: rgba(0, 138, 75, 0.11);
+  --border: var(--hk-border);
+  --border-strong: rgba(0, 138, 75, 0.55);
+
+  --hk-font-hero: 'JetBrains Mono', ui-monospace, monospace;
+  --hk-font-head: 'Space Grotesk', 'Inter', sans-serif;
+  --hk-font-body: 'Inter', -apple-system, sans-serif;
+  --hk-font-term: 'Fira Code', ui-monospace, monospace;
+  --hk-font-label: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* ── 2. Typography Hierarchy ───────────────────────────────────────────── */
+html[data-style="hacker"] body {
+  font-family: var(--hk-font-body);
+}
+html[data-style="hacker"] .hero-title {
+  font-family: var(--hk-font-hero);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+html[data-style="hacker"] .section-title,
+html[data-style="hacker"] .section-title-sm {
+  font-family: var(--hk-font-head);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+html[data-style="hacker"] .eyebrow,
+html[data-style="hacker"] .eyebrow-sm,
+html[data-style="hacker"] .fact-label,
+html[data-style="hacker"] .bio-key,
+html[data-style="hacker"] .gal-tag {
+  font-family: var(--hk-font-label);
+  letter-spacing: 0.12em;
+}
+html[data-style="hacker"] .hero-subtitle,
+html[data-style="hacker"] .stage-glass-card,
+html[data-style="hacker"] .btn {
+  font-family: var(--hk-font-term);
+}
+
+/* ── 3. Custom Scrollbar & Global Background ───────────────────────────── */
+html[data-style="hacker"][data-theme="dark"] ::-webkit-scrollbar { width: 9px; height: 9px; }
+html[data-style="hacker"][data-theme="dark"] ::-webkit-scrollbar-track { background: #030806; }
+html[data-style="hacker"][data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #1B6948;
+  border-radius: 99px;
+  border: 2px solid #030806;
+}
+html[data-style="hacker"][data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #00FF88; }
+
+html[data-style="hacker"][data-theme="dark"] body {
+  background-color: #030806;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(0, 255, 136, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 86% 62%, rgba(0, 217, 192, 0.05) 0%, transparent 42%);
+}
+
+/* ── 4. Matrix Rain Canvas & Cursor Ambient Glow ───────────────────────── */
+.hk-matrix-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.24;
+  display: none;
+}
+html[data-style="hacker"] .hk-matrix-canvas { display: block; }
+html[data-style="hacker"][data-theme="light"] .hk-matrix-canvas { opacity: 0.11; }
+
+.hk-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  margin-left: -170px;
+  margin-top: -170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.13) 0%, rgba(0, 217, 192, 0.05) 38%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  display: none;
+  will-change: transform;
+}
+html[data-style="hacker"][data-theme="dark"] .hk-cursor-glow { display: block; }
+
+/* ── 5. Minimal Award-Winning Hacker Hero Composition ──────────────────── */
+/* Hide cluttered overlapping assets & spheres in Hacker mode for razor-sharp focus */
+.hk-float-asset,
+.hk-status-badge {
+  display: none !important;
+}
+html[data-style="hacker"] .stage-sphere,
+html[data-style="hacker"] .stage-sphere-sm,
+html[data-style="hacker"] .stage-orbit,
+html[data-style="hacker"] .cube-wrapper,
+html[data-style="hacker"] .bg-orb,
+html[data-style="hacker"] .hero-particles {
+  display: none !important;
+}
+
+/* Keep Matrix rain whisper-subtle so the circuit background stays crisp */
+html[data-style="hacker"] .hk-matrix-canvas { opacity: 0.14; }
+
+/* Crisp "Ideas in motion" terminal chip positioned cleanly */
+html[data-style="hacker"] .stage-glass-card {
+  top: 10%;
+  right: -3%;
+  border-radius: 6px;
+  border: 1.5px solid var(--teal);
+  font-family: var(--hk-font-term);
+  background: rgba(3, 14, 8, 0.92);
+  color: #C8FFDA;
+  box-shadow: 0 0 18px rgba(0, 255, 136, 0.2);
+}
+
+/* Crisp blinking underscore block cursor right after hero name */
+html[data-style="hacker"] .hero-title .text-teal::after {
+  content: '';
+  display: inline-block;
+  width: 0.56em;
+  height: 0.12em;
+  margin-left: 0.14em;
+  vertical-align: -0.02em;
+  background: #00FF88;
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.85);
+  animation: hkCursorBlink 1s steps(1) infinite;
+}
+@keyframes hkCursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ── 6. Button Light-Sweep Effect ──────────────────────────────────────── */
+html[data-style="hacker"] .btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+html[data-style="hacker"] .btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -120%;
+  width: 60%; height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+html[data-style="hacker"] .btn:hover::after { left: 150%; }
+
+html[data-style="hacker"][data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #00FF88 0%, #00D9C0 100%);
+  color: #031109;
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(0, 255, 136, 0.32);
+}
+html[data-style="hacker"][data-theme="dark"] .btn-primary:hover {
+  background: linear-gradient(135deg, #64FFBA 0%, #00FF88 100%);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.48);
+}
+
+/* ── 7. Complete Component Surface Redesign ────────────────────────────── */
+html[data-style="hacker"][data-theme="dark"] .site-header {
+  background: rgba(3, 8, 6, 0.88);
+  border-bottom: 1px solid #1B6948;
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(0, 255, 136, 0.14);
+}
+html[data-style="hacker"][data-theme="dark"] .hero-section {
+  background:
+    linear-gradient(125deg, rgba(3, 8, 6, 0.72) 0%, rgba(7, 19, 15, 0.54) 55%, rgba(3, 8, 6, 0.68) 100%),
+    url('../../assets/hacker-bg.jpg') center / cover no-repeat,
+    #030806;
+  border-bottom: 1px solid #1B6948;
+}
+html[data-style="hacker"][data-theme="dark"] .about-section {
+  background: #07130F;
+  border-bottom: 1px solid #1B6948;
+}
+html[data-style="hacker"][data-theme="dark"] .biodata-card,
+html[data-style="hacker"][data-theme="dark"] .skill-card,
+html[data-style="hacker"][data-theme="dark"] .circle-surface,
+html[data-style="hacker"][data-theme="dark"] .contact-card-shell,
+html[data-style="hacker"][data-theme="dark"] .modal-card,
+html[data-style="hacker"][data-theme="dark"] .skill-chip {
+  background: rgba(12, 29, 22, 0.82);
+  border-color: #1B6948;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(0, 255, 136, 0.08);
+}
+html[data-style="hacker"][data-theme="dark"] .skill-card:hover,
+html[data-style="hacker"][data-theme="dark"] .skill-chip:hover {
+  border-color: #00FF88;
+  box-shadow: 0 0 24px rgba(0, 255, 136, 0.22);
+}
+html[data-style="hacker"][data-theme="dark"] .skill-icon {
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid rgba(0, 255, 136, 0.32);
+  color: #00FF88;
+}
+html[data-style="hacker"][data-theme="dark"] .skill-card:hover .skill-icon {
+  background: #00FF88;
+  color: #031109;
+  box-shadow: 0 0 18px rgba(0, 255, 136, 0.5);
+}
+html[data-style="hacker"][data-theme="dark"] .bio-row,
+html[data-style="hacker"][data-theme="dark"] .contact-form input,
+html[data-style="hacker"][data-theme="dark"] .contact-form textarea,
+html[data-style="hacker"][data-theme="dark"] .social-tile,
+html[data-style="hacker"][data-theme="dark"] .direct-pill,
+html[data-style="hacker"][data-theme="dark"] .bio-tab,
+html[data-style="hacker"][data-theme="dark"] .filter-pill,
+html[data-style="hacker"][data-theme="dark"] .view-toggle {
+  background: #07130F;
+  border-color: #1B6948;
+  color: #F0FFF7;
+}
+html[data-style="hacker"][data-theme="dark"] .contact-form input:focus,
+html[data-style="hacker"][data-theme="dark"] .contact-form textarea:focus {
+  border-color: #00FF88;
+  box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.16);
+}
+html[data-style="hacker"][data-theme="dark"] .bio-tab.active,
+html[data-style="hacker"][data-theme="dark"] .filter-pill.active,
+html[data-style="hacker"][data-theme="dark"] .view-btn.active,
+html[data-style="hacker"][data-theme="dark"] .floating-top-btn {
+  background: linear-gradient(135deg, #00FF88, #00D9C0);
+  color: #031109;
+  border-color: transparent;
+}
+html[data-style="hacker"][data-theme="dark"] .bio-table th {
+  background: rgba(0, 255, 136, 0.1);
+  color: #F0FFF7;
+  border-bottom-color: #00FF88;
+}
+html[data-style="hacker"][data-theme="dark"] .score-pill {
+  background: rgba(0, 255, 136, 0.14);
+  color: #64FFBA;
+}
+html[data-style="hacker"][data-theme="dark"] .circle-grid.is-cards .circle-card,
+html[data-style="hacker"][data-theme="dark"] .circle-grid.is-list .circle-card {
+  background: #07130F;
+  border-color: #1B6948;
+}
+html[data-style="hacker"][data-theme="dark"] .circle-grid.is-cards .circle-card:hover,
+html[data-style="hacker"][data-theme="dark"] .circle-grid.is-list .circle-card:hover {
+  border-color: #00FF88;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.16);
+}
+html[data-style="hacker"][data-theme="dark"] .relation-family {
+  background: rgba(3, 12, 8, 0.9);
+  color: #00FF88;
+  border: 1px solid #00FF88;
+}
+html[data-style="hacker"][data-theme="dark"] .relation-friend {
+  background: #00D9C0;
+  color: #031109;
+}
+html[data-style="hacker"][data-theme="dark"] .gallery-item {
+  border-color: #1B6948;
+}
+html[data-style="hacker"][data-theme="dark"] .gallery-item:hover {
+  border-color: #00FF88;
+  box-shadow: 0 0 22px rgba(0, 255, 136, 0.22);
+}
+html[data-style="hacker"][data-theme="dark"] .social-tile svg {
+  background: rgba(0, 255, 136, 0.1);
+  color: #00FF88;
+}
+html[data-style="hacker"][data-theme="dark"] .map-frame-card {
+  border-color: #1B6948;
+}
+html[data-style="hacker"][data-theme="dark"] .map-info-bar {
+  background: #0C1D16;
+  border-top-color: #1B6948;
+}
+html[data-style="hacker"][data-theme="dark"] .map-pin-dot {
+  background: #00FF88;
+  box-shadow: 0 0 10px #00FF88;
+}
+html[data-style="hacker"][data-theme="dark"] .site-footer {
+  background: #020604;
+  border-top-color: #1B6948;
+}
+html[data-style="hacker"] :focus-visible {
+  outline: 2px solid #00FF88;
+  outline-offset: 2px;
+}
+
+/* ── 8. Mobile Optimization (44px targets, lighter 3D) ─────────────────── */
+@media (max-width: 768px) {
+  .hk-chip-asset, .hk-sphere-asset { display: none !important; }
+  html[data-style="hacker"] .hk-cursor-glow { display: none !important; }
+  html[data-style="hacker"] .btn,
+  html[data-style="hacker"] .social-mini,
+  html[data-style="hacker"] .theme-toggle {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ── 9. Reduced Motion & Print Safety ──────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hk-float-asset, .hk-status-dot, .hk-matrix-canvas { animation: none !important; }
+  html[data-style="hacker"] .hk-matrix-canvas { display: none !important; }
+}
+@media print {
+  .hk-matrix-canvas, .hk-cursor-glow, .hk-float-asset, .hk-status-badge { display: none !important; }
+}

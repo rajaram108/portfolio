@@ -1,0 +1,249 @@
+/* ==========================================================================
+   GLOBAL MOBILE & TABLET ANTI-OVERLAP SAFETY LAYER
+   Loaded last in index.html so all 7 themes stay crisp, centered, readable,
+   and collision-free on tablet (<= 900px), mobile (<= 768px), and small
+   phones (<= 480px) without horizontal overflow or overlapping widgets.
+   ========================================================================== */
+
+/* 1. Zero horizontal overflow across every theme */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* 2. Tablet & Mobile Stack (<= 900px) */
+@media (max-width: 900px) {
+  .hero-section {
+    overflow: clip;
+    padding-top: 2rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .hero-grid {
+    gap: 2.25rem;
+  }
+
+  .hero-stage-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0.75rem 0 1.25rem;
+    margin: 0 auto;
+  }
+
+  .hero-stage {
+    width: min(100%, 320px);
+    margin: 0 auto;
+    transform: none !important;
+  }
+
+  /* Keep hero highlights from squishing or colliding */
+  .hero-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-stat-sep {
+    display: none;
+  }
+}
+
+/* 3. Mobile Phones (<= 768px) — Strict Anti-Overlap for All 7 Themes */
+@media (max-width: 768px) {
+  /* Portrait stage sizing & breathing room */
+  .hero-stage {
+    width: min(86vw, 290px);
+  }
+
+  /* Keep decorative portrait backdrop inside safe bounds */
+  html[data-style] .stage-backdrop {
+    inset: 4% 0% 0% 4% !important;
+    width: auto !important;
+    height: auto !important;
+    right: 0 !important;
+  }
+
+  html[data-style] .stage-backdrop::before,
+  html[data-style] .stage-backdrop::after {
+    display: none !important;
+  }
+
+  /* Brutalist vermilion circle stays neatly tucked without overflowing */
+  html[data-style="brutalist"] .stage-backdrop {
+    inset: auto !important;
+    top: 8% !important;
+    right: -10% !important;
+    width: 62% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  /* Keep orbital rings centered & clipped cleanly inside viewport */
+  html[data-style="luxury"] .stage-orbit {
+    width: 108% !important;
+    left: -4% !important;
+    top: 50% !important;
+  }
+
+  html[data-style="scifi"] .stage-orbit {
+    width: 108% !important;
+    left: -4% !important;
+    top: 30% !important;
+  }
+
+  /* Tuck "Ideas in motion" floating widget cleanly at bottom-right edge
+     so it NEVER covers the face or spills off-screen on ANY theme */
+  html[data-style] .stage-glass-card {
+    top: auto !important;
+    bottom: 10px !important;
+    right: 8px !important;
+    left: auto !important;
+    max-width: 132px;
+    padding: 0.45rem 0.72rem !important;
+    font-size: 0.74rem !important;
+    line-height: 1.25 !important;
+    transform: none !important;
+    z-index: 6 !important;
+  }
+
+  /* Hide extra floating decorative shapes that crowd small screens */
+  html[data-style] .hero-stage::before,
+  html[data-style] .hero-stage::after {
+    display: none !important;
+  }
+
+  /* Ensure Brutalist corner patterns stay subtle & behind content */
+  html[data-style="brutalist"] .hero-section::before,
+  html[data-style="brutalist"] .hero-section::after {
+    opacity: 0.18 !important;
+    transform: scale(0.55) !important;
+    z-index: 0 !important;
+  }
+
+  /* Ensure CTAs stack/wrap gracefully with clean 44px touch targets */
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .hero-actions .btn {
+    min-height: 44px;
+    flex: 1 1 auto;
+    max-width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .social-row,
+  .hero-socials {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+  }
+
+  .social-mini {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Bio Data tabs scroll horizontally cleanly instead of overlapping */
+  .bio-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .bio-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bio-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+
+  /* Keep Bio Data rows legible on narrow screens */
+  .bio-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding: 0.65rem 0;
+  }
+
+  /* Keep Circle / Contact / Modal cards safely padded inside viewport */
+  .modal-card,
+  .circle-modal-card,
+  .contact-card-shell,
+  .biodata-card {
+    max-width: calc(100vw - 24px);
+  }
+
+  /* Floating Back-to-Top button clear of bottom edge & safe-area */
+  .floating-top-btn {
+    right: 14px !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  /* Prevent fixed/sticky nav actions from crowding brand title */
+  .nav-inner {
+    gap: 0.5rem;
+  }
+
+  .brand-logo {
+    max-width: 58vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* 4. Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  .hero-stage {
+    width: min(88vw, 256px);
+  }
+
+  html[data-style] .stage-glass-card {
+    bottom: 8px !important;
+    right: 6px !important;
+    padding: 0.38rem 0.62rem !important;
+    font-size: 0.7rem !important;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  /* Prevent oversized uppercase headings from overflowing */
+  html[data-style] .hero-title {
+    font-size: clamp(1.95rem, 9.2vw, 2.5rem) !important;
+    overflow-wrap: break-word;
+  }
+
+  /* Keep Brutalist skewed name strip neatly inside viewport */
+  html[data-style="brutalist"] .hero-title .text-teal {
+    padding: 0 0.14em;
+    max-width: 100%;
+  }
+}
+
+/* 5. Ensure Print Sheet Never Inherits Mobile Overrides */
+@media print {
+  html,
+  body {
+    overflow: visible !important;
+  }
+}

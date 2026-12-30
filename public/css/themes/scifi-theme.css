@@ -1,0 +1,500 @@
+/* ==========================================================================
+   NOVA — SCI-FI HOLOGRAPHIC THEME (Strictly Isolated)
+   Activates ONLY when <html data-style="scifi"> is active.
+   Leaves all other themes 100% untouched.
+   ========================================================================== */
+
+/* ── 1. Design Tokens (Dark Primary) ───────────────────────────────────── */
+html[data-style="scifi"][data-theme="dark"] {
+  color-scheme: dark;
+  --sf-bg: #030510;
+  --sf-bg-2: #070D21;
+  --sf-card: #101A38;
+  --sf-cyan: #00EEFF;
+  --sf-cyan-light: #67F5FF;
+  --sf-blue: #38BDF8;
+  --sf-violet: #A855F7;
+  --sf-pink: #E879F9;
+  --sf-ice: #A5F3FC;
+  --sf-lavender: #C4B5FD;
+  --sf-text: #F5F7FF;
+  --sf-text-2: #A8B5D1;
+  --sf-muted: #8293B5;
+  --sf-border: #293B62;
+
+  --bg: var(--sf-bg);
+  --bg-secondary: var(--sf-bg-2);
+  --surface: var(--sf-card);
+  --navy: var(--sf-text);
+  --navy-soft: var(--sf-text-2);
+  --text-muted: var(--sf-text-2);
+  --text-subtle: var(--sf-muted);
+  --teal: var(--sf-cyan);
+  --teal-hover: var(--sf-cyan-light);
+  --teal-soft: rgba(0, 238, 255, 0.14);
+  --sage: var(--sf-border);
+  --sage-soft: rgba(168, 85, 247, 0.12);
+  --sage-tint: rgba(16, 26, 56, 0.9);
+  --border: var(--sf-border);
+  --border-strong: rgba(0, 238, 255, 0.58);
+}
+
+html[data-style="scifi"][data-theme="light"] {
+  --bg: #F2F7FF;
+  --bg-secondary: #E8F0FF;
+  --surface: #FFFFFF;
+  --navy: #0B1B3A;
+  --navy-soft: #284270;
+  --text-muted: #45608C;
+  --text-subtle: #6981A8;
+  --teal: #0082B8;
+  --teal-hover: #006694;
+  --teal-soft: rgba(0, 130, 184, 0.12);
+  --border: rgba(11, 27, 58, 0.14);
+  --border-strong: rgba(168, 85, 247, 0.45);
+}
+
+/* ── 2. Typography System ──────────────────────────────────────────────── */
+html[data-style="scifi"] body {
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* Balanced desktop proportion so full name sits cleanly on 1 line */
+@media (min-width: 901px) {
+  html[data-style="scifi"] .hero-grid {
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    max-width: 1320px;
+  }
+}
+
+html[data-style="scifi"] .hero-title {
+  font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.55rem);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+html[data-style="scifi"] .section-title,
+html[data-style="scifi"] .section-title-sm,
+html[data-style="scifi"] .nav-link,
+html[data-style="scifi"] .btn {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+html[data-style="scifi"] .eyebrow,
+html[data-style="scifi"] .eyebrow-sm,
+html[data-style="scifi"] .fact-label,
+html[data-style="scifi"] .bio-key,
+html[data-style="scifi"] .gal-tag {
+  font-family: 'Exo 2', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+html[data-style="scifi"] .hero-stat strong,
+html[data-style="scifi"] .score-pill {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Animated holographic gradient personal name */
+@keyframes sfGradShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+html[data-style="scifi"][data-theme="dark"] .hero-title .text-teal {
+  background: linear-gradient(90deg, #00EEFF, #38BDF8, #A855F7, #E879F9, #00EEFF);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sfGradShift 8s linear infinite;
+}
+
+/* ── 3. Deep Space Scrollbar & Global Canvas ───────────────────────────── */
+html[data-style="scifi"][data-theme="dark"] ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+html[data-style="scifi"][data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #030510;
+}
+
+html[data-style="scifi"][data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00EEFF, #A855F7);
+  border-radius: 99px;
+  border: 2px solid #030510;
+}
+
+html[data-style="scifi"][data-theme="dark"] body {
+  background-color: #030510;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(0, 238, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 86% 42%, rgba(168, 85, 247, 0.09) 0%, transparent 44%),
+    radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.07) 0%, transparent 46%);
+}
+
+/* Shooting stars & deep starfield canvas (isolated) */
+.sf-stars-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: none;
+}
+
+html[data-style="scifi"][data-theme="dark"] .sf-stars-canvas {
+  display: block;
+}
+
+/* ── 4. Navbar & Hero Canvas (Curved Earth Horizon) ────────────────────── */
+html[data-style="scifi"][data-theme="dark"] .site-header {
+  background: rgba(3, 5, 16, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, rgba(0, 238, 255, 0.5), rgba(168, 85, 247, 0.45), rgba(232, 121, 249, 0.35)) 1;
+}
+
+html[data-style="scifi"][data-theme="dark"] .hero-section {
+  background:
+    linear-gradient(180deg, rgba(3, 5, 16, 0.55) 0%, rgba(7, 13, 33, 0.25) 58%, rgba(3, 5, 16, 0.42) 100%),
+    url('../../assets/scifi-bg.jpg') center bottom / cover no-repeat,
+    #030510;
+  border-bottom: 1px solid rgba(0, 238, 255, 0.35);
+}
+
+html[data-style="scifi"] .eyebrow {
+  color: var(--sf-cyan-light, var(--teal));
+}
+
+html[data-style="scifi"] .eyebrow-line {
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, #00EEFF, #A855F7, transparent);
+}
+
+/* ── 5. Buttons (Light-Sweep + Cyan/Violet Neon) ───────────────────────── */
+html[data-style="scifi"] .btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+html[data-style="scifi"] .btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+html[data-style="scifi"] .btn:hover::after {
+  left: 150%;
+}
+
+html[data-style="scifi"][data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #67F5FF 0%, #00D9FF 100%);
+  color: #030510;
+  font-weight: 700;
+  box-shadow: 0 0 24px rgba(0, 238, 255, 0.34);
+}
+
+html[data-style="scifi"][data-theme="dark"] .btn-primary:hover {
+  box-shadow: 0 0 34px rgba(0, 238, 255, 0.52);
+}
+
+html[data-style="scifi"][data-theme="dark"] .btn-outline {
+  background: rgba(12, 22, 48, 0.62);
+  border-color: rgba(103, 245, 255, 0.45);
+  color: #F5F7FF;
+}
+
+html[data-style="scifi"][data-theme="dark"] .btn-outline:hover {
+  border-color: #00EEFF;
+  box-shadow: 0 0 22px rgba(0, 238, 255, 0.24);
+}
+
+html[data-style="scifi"] .social-mini {
+  border-radius: 10px;
+  border-color: rgba(103, 245, 255, 0.32);
+  background: rgba(12, 22, 48, 0.72);
+  color: #A5F3FC;
+}
+
+html[data-style="scifi"] .social-mini:hover {
+  background: linear-gradient(135deg, #00EEFF, #A855F7);
+  color: #030510;
+  box-shadow: 0 0 18px rgba(0, 238, 255, 0.42);
+}
+
+/* ── 6. Clutter-Free Octagonal Hologram Portrait + Orbital Ring + Base ─── */
+html[data-style="scifi"] .stage-sphere,
+html[data-style="scifi"] .stage-sphere-sm,
+html[data-style="scifi"] .cube-wrapper,
+html[data-style="scifi"] .bg-orb,
+html[data-style="scifi"] .hero-particles {
+  display: none !important;
+}
+
+/* Seamless 8-sided Holographic Gradient Bevel Border around ALL 8 edges */
+
+html[data-style="scifi"] .stage-portrait-card {
+  inset: 6% 12% 7% 12%;
+  padding: 3px;
+  border: none;
+  border-radius: 0;
+  background: linear-gradient(135deg, #00EEFF 0%, #38BDF8 42%, #A855F7 78%, #E879F9 100%);
+  clip-path: polygon(11% 0, 89% 0, 100% 11%, 100% 89%, 89% 100%, 11% 100%, 0 89%, 0 11%);
+  box-shadow: none;
+  animation: sfHoloBreath 5s ease-in-out infinite;
+}
+
+html[data-style="scifi"] .hero-portrait {
+  border-radius: 0;
+  clip-path: polygon(11% 0, 89% 0, 100% 11%, 100% 89%, 89% 100%, 11% 100%, 0 89%, 0 11%);
+}
+
+html[data-style="scifi"] .portrait-shine {
+  clip-path: polygon(11% 0, 89% 0, 100% 11%, 100% 89%, 89% 100%, 11% 100%, 0 89%, 0 11%);
+}
+
+@keyframes sfHoloBreath {
+
+  0%,
+  100% {
+    filter: drop-shadow(-8px 0 16px rgba(0, 238, 255, 0.35)) drop-shadow(8px 0 16px rgba(168, 85, 247, 0.32));
+  }
+
+  50% {
+    filter: drop-shadow(-10px 0 24px rgba(0, 238, 255, 0.5)) drop-shadow(10px 0 24px rgba(232, 121, 249, 0.45));
+  }
+}
+
+
+/* Glowing concentric hologram projection platform tucked right beneath portrait */
+html[data-style="scifi"] .stage-backdrop {
+  inset: 1% 3% 2% 3%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 238, 255, 0.14) 0%, rgba(168, 85, 247, 0.1) 46%, transparent 72%);
+  border: 1.5px dashed rgba(103, 245, 255, 0.32);
+  box-shadow: none;
+  animation: sfRadarSpin 38s linear infinite;
+}
+
+@keyframes sfRadarSpin {
+  0% {
+    transform: translateZ(-20px) rotate(0deg);
+  }
+
+  100% {
+    transform: translateZ(-20px) rotate(360deg);
+  }
+}
+
+html[data-style="scifi"] .hero-stage::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 1.5%;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 238, 255, 0.72);
+  background: radial-gradient(ellipse at center, rgba(0, 238, 255, 0.85) 0%, rgba(56, 189, 248, 0.22) 50%, transparent 78%);
+  box-shadow: 0 0 32px rgba(0, 238, 255, 0.55), 0 0 58px rgba(168, 85, 247, 0.24);
+  pointer-events: none;
+}
+
+html[data-style="scifi"] .hero-stage::before {
+  content: '';
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: -0.5%;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  pointer-events: none;
+}
+
+
+/* Smooth calibrated orbital ring (passes gracefully around the portrait) */
+@keyframes sfOrbitBreath {
+
+  0%,
+  100% {
+    transform: rotateZ(-17deg) rotateX(68deg) translateZ(20px) translateY(0);
+    opacity: 0.92;
+  }
+
+  50% {
+    transform: rotateZ(-13deg) rotateX(66deg) translateZ(28px) translateY(-6px);
+    opacity: 1;
+  }
+}
+
+
+html[data-style="scifi"] .stage-orbit {
+  width: 124%;
+  height: 46%;
+  top: 28%;
+  left: -12%;
+  border-width: 6px;
+  border-color: rgba(0, 238, 255, 0.62);
+  border-right-color: rgba(168, 85, 247, 0.75);
+  border-top-color: rgba(232, 121, 249, 0.48);
+  box-shadow: 0 0 26px rgba(0, 238, 255, 0.44), inset 0 0 18px rgba(168, 85, 247, 0.34);
+  animation: sfOrbitBreath 9s ease-in-out infinite;
+}
+
+/* Clean chip placement outside the octagonal bevel */
+
+html[data-style="scifi"] .stage-glass-card {
+  top: 10%;
+  right: -11%;
+  border-radius: 14px;
+  padding: 0.65rem 0.95rem;
+  background: rgba(10, 20, 44, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(103, 245, 255, 0.52);
+  box-shadow: 0 0 24px rgba(0, 238, 255, 0.24), inset 0 0 12px rgba(168, 85, 247, 0.16);
+}
+
+@media (max-width: 900px) {
+  html[data-style="scifi"] .stage-glass-card {
+    right: -2%;
+    top: 8%;
+  }
+
+  html[data-style="scifi"] .stage-orbit {
+    width: 112%;
+    left: -6%;
+  }
+}
+
+html[data-style="scifi"] .hero-highlights {
+  border-radius: 14px;
+  background: rgba(12, 22, 48, 0.7);
+  border: 1px solid rgba(103, 245, 255, 0.32);
+  box-shadow: 0 0 24px rgba(0, 238, 255, 0.1);
+}
+
+/* ── 7. Glassmorphism Sections & Components ────────────────────────────── */
+html[data-style="scifi"][data-theme="dark"] .about-section {
+  background: #070D21;
+  border-bottom-color: #293B62;
+}
+
+html[data-style="scifi"][data-theme="dark"] .biodata-card,
+html[data-style="scifi"][data-theme="dark"] .skill-card,
+html[data-style="scifi"][data-theme="dark"] .circle-surface,
+html[data-style="scifi"][data-theme="dark"] .contact-card-shell,
+html[data-style="scifi"][data-theme="dark"] .modal-card,
+html[data-style="scifi"][data-theme="dark"] .skill-chip {
+  background: linear-gradient(145deg, rgba(23, 39, 71, 0.72), rgba(8, 15, 36, 0.78));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(103, 245, 255, 0.22);
+  box-shadow: 0 14px 36px rgba(3, 5, 16, 0.6), inset 0 1px 0 rgba(165, 243, 252, 0.08);
+}
+
+html[data-style="scifi"][data-theme="dark"] .skill-card:hover,
+html[data-style="scifi"][data-theme="dark"] .skill-chip:hover {
+  border-color: #00EEFF;
+  box-shadow: 0 0 26px rgba(0, 238, 255, 0.25), 0 0 32px rgba(168, 85, 247, 0.14);
+}
+
+html[data-style="scifi"][data-theme="dark"] .skill-icon {
+  background: linear-gradient(135deg, rgba(0, 238, 255, 0.15), rgba(168, 85, 247, 0.18));
+  color: #A5F3FC;
+  border: 1px solid rgba(0, 238, 255, 0.28);
+}
+
+html[data-style="scifi"][data-theme="dark"] .skill-card:hover .skill-icon {
+  background: linear-gradient(135deg, #67F5FF, #A855F7);
+  color: #030510;
+}
+
+html[data-style="scifi"][data-theme="dark"] .bio-tab.active,
+html[data-style="scifi"][data-theme="dark"] .filter-pill.active,
+html[data-style="scifi"][data-theme="dark"] .view-btn.active,
+html[data-style="scifi"][data-theme="dark"] .floating-top-btn {
+  background: linear-gradient(135deg, #67F5FF, #00D9FF);
+  color: #030510;
+  box-shadow: 0 0 20px rgba(0, 238, 255, 0.32);
+}
+
+html[data-style="scifi"][data-theme="dark"] .bio-row,
+html[data-style="scifi"][data-theme="dark"] .contact-form input,
+html[data-style="scifi"][data-theme="dark"] .contact-form textarea,
+html[data-style="scifi"][data-theme="dark"] .social-tile {
+  background: rgba(7, 13, 33, 0.85);
+  border-color: #293B62;
+}
+
+html[data-style="scifi"][data-theme="dark"] .site-footer {
+  background: #030510;
+  border-top: 1px solid #293B62;
+}
+
+html[data-style="scifi"] :focus-visible {
+  outline: 2px solid #00EEFF;
+  outline-offset: 2px;
+}
+
+/* Mobile polish & 44px touch targets */
+@media (max-width: 768px) {
+  html[data-style="scifi"] .stage-orbit {
+    display: none;
+  }
+
+  html[data-style="scifi"] .btn,
+  html[data-style="scifi"] .social-mini,
+  html[data-style="scifi"] .theme-toggle {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html[data-style="scifi"] .hero-title .text-teal,
+  html[data-style="scifi"] .stage-portrait-card,
+  html[data-style="scifi"] .stage-orbit {
+    animation: none !important;
+  }
+
+  html[data-style="scifi"] .sf-stars-canvas {
+    display: none !important;
+  }
+}
+
+@media print {
+  .sf-stars-canvas {
+    display: none !important;
+  }
+}

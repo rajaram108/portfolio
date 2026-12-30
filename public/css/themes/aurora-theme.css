@@ -1,0 +1,425 @@
+/* ==========================================================================
+   AURORA GLASS THEME — "05 AURORA GLASS"
+   Strictly isolated to <html data-style="aurora">.
+   Replaces ALL old floating spheres / cube / orbit ring with signature
+   layered translucent frosted glass panels & flowing aurora ribbons.
+   ========================================================================== */
+
+/* ── 1. Tokens (Flagship Dark Aurora Glass) ────────────────────────────── */
+html[data-style="aurora"],
+html[data-style="aurora"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --au-bg-primary: #05091B;
+  --au-bg-secondary: #080E27;
+  --au-bg-tertiary: #0D1538;
+  --au-surface: rgba(15, 24, 58, 0.62);
+  --au-surface-solid: #0F183A;
+  --au-surface-hover: rgba(34, 230, 214, 0.08);
+
+  --au-cyan: #22E6D6;
+  --au-aqua: #67F9EF;
+  --au-teal: #00C8B8;
+  --au-blue: #3B82F6;
+  --au-indigo: #6366F1;
+  --au-violet: #A855F7;
+  --au-magenta: #C084FC;
+
+  --au-text: #F8FAFC;
+  --au-text-2: #CBD5E1;
+  --au-muted: #94A3B8;
+  --au-ink-on-cyan: #041022;
+
+  --au-glass-border: rgba(255, 255, 255, 0.28);
+  --au-glass-border-cyan: rgba(103, 249, 239, 0.45);
+  --au-glass-border-violet: rgba(192, 132, 252, 0.36);
+
+  --au-glow-cyan: 0 0 28px rgba(34, 230, 214, 0.32);
+  --au-glow-violet: 0 0 38px rgba(168, 85, 247, 0.26);
+  --au-shadow-glass: 0 24px 60px rgba(3, 6, 20, 0.56);
+
+  --bg: var(--au-bg-primary);
+  --bg-secondary: var(--au-bg-secondary);
+  --surface: var(--au-surface-solid);
+  --navy: var(--au-text);
+  --navy-soft: var(--au-text-2);
+  --text-muted: var(--au-text-2);
+  --text-subtle: var(--au-muted);
+  --teal: var(--au-cyan);
+  --teal-hover: var(--au-aqua);
+  --teal-soft: rgba(34, 230, 214, 0.14);
+  --sage: var(--au-violet);
+  --sage-soft: rgba(168, 85, 247, 0.12);
+  --sage-tint: rgba(15, 24, 58, 0.72);
+  --border: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(103, 249, 239, 0.48);
+}
+
+/* Light Alternate (Soft Daylight Aurora) */
+html[data-style="aurora"][data-theme="light"] {
+  color-scheme: light;
+
+  --au-bg-primary: #F2F6FF;
+  --au-bg-secondary: #E8EFFC;
+  --au-bg-tertiary: #DDE7FA;
+  --au-surface: rgba(255, 255, 255, 0.72);
+  --au-surface-solid: #FFFFFF;
+  --au-surface-hover: rgba(14, 165, 233, 0.08);
+
+  --au-cyan: #0891B2;
+  --au-aqua: #06B6D4;
+  --au-teal: #0D9488;
+  --au-blue: #2563EB;
+  --au-indigo: #4F46E5;
+  --au-violet: #7C3AED;
+  --au-magenta: #A855F7;
+
+  --au-text: #0F172A;
+  --au-text-2: #334155;
+  --au-muted: #64748B;
+  --au-ink-on-cyan: #FFFFFF;
+
+  --au-glass-border: rgba(255, 255, 255, 0.85);
+  --au-glass-border-cyan: rgba(6, 182, 212, 0.42);
+  --au-glass-border-violet: rgba(124, 58, 237, 0.3);
+
+  --au-glow-cyan: 0 12px 28px rgba(8, 145, 178, 0.2);
+  --au-glow-violet: 0 12px 32px rgba(124, 58, 237, 0.14);
+  --au-shadow-glass: 0 20px 48px rgba(15, 23, 42, 0.12);
+
+  --bg: var(--au-bg-primary);
+  --bg-secondary: var(--au-bg-secondary);
+  --surface: var(--au-surface-solid);
+  --navy: var(--au-text);
+  --navy-soft: var(--au-text-2);
+  --text-muted: var(--au-text-2);
+  --text-subtle: var(--au-muted);
+  --teal: var(--au-cyan);
+  --teal-hover: var(--au-blue);
+  --teal-soft: rgba(8, 145, 178, 0.11);
+  --sage: var(--au-violet);
+  --sage-soft: rgba(124, 58, 237, 0.1);
+  --sage-tint: rgba(255, 255, 255, 0.78);
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(8, 145, 178, 0.42);
+}
+
+/* ── 2. Aurora Motion Keyframes ────────────────────────────────────────── */
+@keyframes auPaneFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes auPaneShift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.78; }
+  50% { transform: translate3d(5px, -4px, 0); opacity: 0.96; }
+}
+
+/* ── 3. Typography (Clean Modern Geometric Sans) ───────────────────────── */
+html[data-style="aurora"] body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  background-color: var(--au-bg-primary);
+  color: var(--au-text);
+}
+html[data-style="aurora"] .brand-logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  color: var(--au-text);
+}
+html[data-style="aurora"] .brand-dot {
+  color: var(--au-cyan);
+}
+html[data-style="aurora"] .hero-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.07;
+  color: var(--au-text);
+}
+html[data-style="aurora"][data-theme="dark"] .hero-title .text-teal {
+  background: linear-gradient(95deg, #F8FAFC 0%, #99F6E4 45%, #A5B4FC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-style="aurora"][data-theme="light"] .hero-title .text-teal {
+  background: linear-gradient(95deg, #0891B2 0%, #4F46E5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-style="aurora"] .hero-subtitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--au-text-2);
+}
+html[data-style="aurora"] .section-title,
+html[data-style="aurora"] .section-title-sm {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+/* ── 4. Frosted Aurora Navbar ──────────────────────────────────────────── */
+html[data-style="aurora"][data-theme="dark"] .site-header {
+  background: rgba(5, 9, 27, 0.72);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(103, 249, 239, 0.22);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32);
+}
+html[data-style="aurora"][data-theme="light"] .site-header {
+  background: rgba(242, 246, 255, 0.8);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.16);
+}
+html[data-style="aurora"][data-theme="dark"] .nav-cta {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.72), rgba(168, 85, 247, 0.62));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+  box-shadow: 0 0 22px rgba(99, 102, 241, 0.38);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+html[data-style="aurora"][data-theme="dark"] .nav-cta:hover {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(168, 85, 247, 0.82));
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.5);
+}
+
+/* ── 5. Hero Section — Luminous Flowing Aurora Canvas ──────────────────── */
+html[data-style="aurora"][data-theme="dark"] .hero-section {
+  background-color: #05091B;
+  background-image:
+    radial-gradient(ellipse at 30% 26%, rgba(34, 230, 214, 0.14), transparent 46%),
+    radial-gradient(ellipse at 82% 48%, rgba(168, 85, 247, 0.18), transparent 50%),
+    url("../../assets/aurora-bg.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid rgba(103, 249, 239, 0.2);
+}
+html[data-style="aurora"][data-theme="light"] .hero-section {
+  background:
+    radial-gradient(ellipse at 24% 25%, rgba(6, 182, 212, 0.16), transparent 48%),
+    radial-gradient(ellipse at 84% 46%, rgba(124, 58, 237, 0.16), transparent 50%),
+    linear-gradient(145deg, #F4F7FF 0%, #E7EEFF 55%, #EEE8FF 100%);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.16);
+}
+
+/* Ambient Orbs tuned to Aurora Cyan + Violet */
+html[data-style="aurora"] .bg-orb-1 {
+  background: radial-gradient(circle, rgba(34, 230, 214, 0.22) 0%, transparent 68%);
+}
+html[data-style="aurora"] .bg-orb-2 {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, transparent 68%);
+}
+
+/* ── 6. REMOVE ALL OLD 3D OBJECTS (Spheres, Cube, Orbit Ring) ──────────── */
+html[data-style="aurora"] .stage-sphere,
+html[data-style="aurora"] .stage-sphere-sm,
+html[data-style="aurora"] .cube-wrapper,
+html[data-style="aurora"] .stage-orbit {
+  display: none !important;
+}
+
+/* ── 7. SIGNATURE AURORA OBJECTS: Layered Frosted Glass Panels ─────────── */
+/* Rear-right staggered frosted glass pane */
+html[data-style="aurora"] .stage-backdrop {
+  inset: 14% -8% 10% 18%;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(59, 130, 246, 0.12));
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 20px 50px rgba(3, 6, 20, 0.42), inset 0 0 22px rgba(255, 255, 255, 0.1);
+  animation: auPaneShift 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Rear-left smaller staggered frosted glass pane */
+html[data-style="aurora"] .stage-backdrop::before {
+  content: "";
+  position: absolute;
+  top: 22%;
+  left: -34%;
+  width: 58%;
+  height: 54%;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(34, 230, 214, 0.18), rgba(99, 102, 241, 0.16));
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1.25px solid rgba(103, 249, 239, 0.36);
+  box-shadow: 0 16px 38px rgba(3, 6, 20, 0.36);
+}
+
+/* Light-mode frosted panes */
+html[data-style="aurora"][data-theme="light"] .stage-backdrop {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(6, 182, 212, 0.14));
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.1);
+}
+html[data-style="aurora"][data-theme="light"] .stage-backdrop::before {
+  background: linear-gradient(145deg, rgba(6, 182, 212, 0.16), rgba(99, 102, 241, 0.12));
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* Front Portrait Card — Luminous Frosted Glass Frame */
+html[data-style="aurora"] .stage-portrait-card {
+  border-radius: 26px;
+  border: 2px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 26px 64px rgba(3, 6, 20, 0.56),
+    0 0 34px rgba(34, 230, 214, 0.28),
+    0 0 54px rgba(168, 85, 247, 0.22),
+    inset 0 0 24px rgba(103, 249, 239, 0.14);
+}
+html[data-style="aurora"][data-theme="light"] .stage-portrait-card {
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.16), 0 0 28px rgba(6, 182, 212, 0.18);
+}
+
+/* Floating Frosted "Ideas in motion" Card */
+html[data-style="aurora"] .stage-glass-card {
+  top: 38%;
+  right: -14%;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(99, 102, 241, 0.18));
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255, 255, 255, 0.52);
+  color: #FFFFFF;
+  box-shadow: 0 18px 42px rgba(3, 6, 20, 0.44), 0 0 24px rgba(168, 85, 247, 0.22);
+  animation: auPaneFloat 6.5s ease-in-out infinite;
+}
+html[data-style="aurora"][data-theme="light"] .stage-glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 255, 255, 0.95);
+  color: #0F172A;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+}
+html[data-style="aurora"] .pulse-dot {
+  width: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--au-aqua);
+  box-shadow: 0 0 10px var(--au-cyan);
+  animation: none;
+}
+
+/* ── 8. Aurora Luminous Buttons & Social Glass Keys ────────────────────── */
+html[data-style="aurora"] .btn {
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+}
+html[data-style="aurora"][data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #99FFF5 0%, #38EFDF 55%, #22D3EE 100%);
+  color: #041022;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 28px rgba(34, 230, 214, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+html[data-style="aurora"][data-theme="dark"] .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(34, 230, 214, 0.48);
+}
+html[data-style="aurora"][data-theme="light"] .btn-primary {
+  background: linear-gradient(135deg, #0891B2 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(8, 145, 178, 0.28);
+}
+html[data-style="aurora"][data-theme="dark"] .btn-outline {
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  color: #F8FAFC;
+}
+html[data-style="aurora"][data-theme="dark"] .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--au-aqua);
+  box-shadow: 0 0 22px rgba(34, 230, 214, 0.22);
+}
+html[data-style="aurora"] .social-mini {
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.09);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--au-glass-border);
+  color: var(--au-text);
+}
+html[data-style="aurora"] .social-mini:hover {
+  border-color: var(--au-aqua);
+  background: rgba(34, 230, 214, 0.16);
+  box-shadow: var(--au-glow-cyan);
+  transform: translateY(-2px);
+}
+
+/* ── 9. Sections, Frosted Glass Cards, Tabs, Footer & Scrollbar ────────── */
+html[data-style="aurora"] .biodata-card,
+html[data-style="aurora"] .skill-card,
+html[data-style="aurora"] .contact-card-shell,
+html[data-style="aurora"] .modal-card,
+html[data-style="aurora"] .circle-card,
+html[data-style="aurora"] .circle-surface {
+  background: var(--au-surface);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--au-glass-border);
+  box-shadow: var(--au-shadow-glass);
+}
+html[data-style="aurora"] .skill-card:hover,
+html[data-style="aurora"] .circle-card:hover {
+  border-color: var(--au-glass-border-cyan);
+  box-shadow: var(--au-shadow-glass), var(--au-glow-cyan);
+}
+html[data-style="aurora"][data-theme="dark"] .bio-tab.active,
+html[data-style="aurora"][data-theme="dark"] .filter-pill.active,
+html[data-style="aurora"][data-theme="dark"] .view-btn.active {
+  background: linear-gradient(135deg, #22E6D6 0%, #6366F1 100%);
+  color: #041022;
+}
+html[data-style="aurora"] .floating-top-btn {
+  background: linear-gradient(135deg, #22E6D6 0%, #6366F1 100%);
+  color: #041022;
+  box-shadow: var(--au-glow-cyan);
+}
+html[data-style="aurora"][data-theme="dark"] .site-footer {
+  background: #030614;
+  border-top: 1px solid rgba(103, 249, 239, 0.2);
+}
+
+/* Mobile polish */
+@media (max-width: 768px) {
+  html[data-style="aurora"] .stage-backdrop {
+    inset: 10% -2% 8% 10%;
+  }
+  html[data-style="aurora"] .stage-backdrop::before {
+    display: none;
+  }
+  html[data-style="aurora"] .stage-glass-card {
+    right: 2%;
+    top: 10%;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html[data-style="aurora"] .stage-backdrop,
+  html[data-style="aurora"] .stage-glass-card {
+    animation: none !important;
+  }
+}
+
+/* Print Protection */
+@media print {
+  html[data-style="aurora"] body,
+  html[data-style="aurora"] #a4BiodataSheet {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+  html[data-style="aurora"] .stage-backdrop,
+  html[data-style="aurora"] .floating-top-btn {
+    display: none !important;
+  }
+}

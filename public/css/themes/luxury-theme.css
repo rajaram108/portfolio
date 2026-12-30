@@ -1,0 +1,726 @@
+/* ==========================================================================
+   MINIMAL LUXURY THEME — "IVORY GOLD"
+   Strictly isolated to <html data-style="luxury">.
+   Flagship: Warm Ivory & Antique Champagne Gold (data-theme="light")
+   Alternate: Obsidian & Champagne Gold (data-theme="dark")
+   Typography: Playfair Display (headings) + DM Sans (body/UI)
+   ========================================================================== */
+
+/* ── 1. Design Tokens (Light: Ivory Gold) ──────────────────────────────── */
+html[data-style="luxury"][data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Palette */
+  --lx-bg-primary: #FAF7F2;
+  --lx-bg-secondary: #F6F0E8;
+  --lx-bg-tertiary: #EFE6D9;
+  --lx-bg-ivory: #FFFDF9;
+  --lx-surface-primary: #FFFFFF;
+  --lx-surface-card: #FFFCF8;
+  --lx-surface-hover: #F7EFE3;
+
+  /* Gold & Espresso Brand */
+  --lx-primary: #A87520;
+  --lx-primary-light: #C69B50;
+  --lx-primary-dark: #805315;
+  --lx-primary-deep: #704611;
+  --lx-gold-champagne: #D6B77B;
+  --lx-gold-soft: #E7D1A6;
+  --lx-gold-light: #F1E1C1;
+  --lx-gold-metallic: #C49A4A;
+  --lx-gold-rich: #956318;
+  --lx-accent-beige: #E9DCC9;
+  --lx-accent-sand: #D8C4A7;
+
+  /* Accessible Typography Colors (WCAG AA on #FAF7F2 / #FFFFFF) */
+  --lx-text-primary: #211F1C;
+  --lx-text-secondary: #514A42;
+  --lx-text-muted: #70665B;
+  --lx-text-heading: #1C1A17;
+  --lx-text-gold: #895A15;
+  --lx-text-inverse: #FFFFFF;
+
+  /* Borders & Surfaces */
+  --lx-border: #DDD2C1;
+  --lx-border-subtle: #EDE5D9;
+  --lx-border-active: #A87520;
+  --lx-border-gold: #CBA965;
+  --lx-glass-bg: rgba(255, 252, 247, 0.86);
+  --lx-glass-border: rgba(185, 143, 72, 0.22);
+
+  /* Warm Shadows */
+  --lx-shadow-xs: 0 2px 6px rgba(72, 47, 19, 0.04);
+  --lx-shadow-sm: 0 4px 14px rgba(72, 47, 19, 0.06);
+  --lx-shadow-md: 0 10px 28px rgba(72, 47, 19, 0.09);
+  --lx-shadow-lg: 0 18px 48px rgba(72, 47, 19, 0.12);
+  --lx-glow-gold: 0 0 28px rgba(198, 155, 80, 0.14);
+
+  /* Map to Shared App Tokens */
+  --bg: var(--lx-bg-primary);
+  --bg-secondary: var(--lx-bg-secondary);
+  --surface: var(--lx-surface-card);
+  --navy: var(--lx-text-heading);
+  --navy-soft: var(--lx-text-secondary);
+  --text-muted: var(--lx-text-secondary);
+  --text-subtle: var(--lx-text-muted);
+  --teal: var(--lx-text-gold);
+  --teal-hover: var(--lx-primary-deep);
+  --teal-soft: rgba(168, 117, 32, 0.11);
+  --sage: var(--lx-gold-champagne);
+  --sage-soft: #F3EBDD;
+  --sage-tint: #F8F3EC;
+  --border: var(--lx-border);
+  --border-strong: rgba(168, 117, 32, 0.45);
+  --radius-card: 18px;
+}
+
+/* ── 1b. Design Tokens (Dark: Obsidian Gold) ───────────────────────────── */
+html[data-style="luxury"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --lx-bg-primary: #110F0C;
+  --lx-bg-secondary: #191510;
+  --lx-bg-tertiary: #231D16;
+  --lx-bg-ivory: #1D1812;
+  --lx-surface-primary: #1E1913;
+  --lx-surface-card: #211C16;
+  --lx-surface-hover: #2C251C;
+
+  --lx-primary: #D4AF61;
+  --lx-primary-light: #E7C986;
+  --lx-primary-dark: #B48A3B;
+  --lx-primary-deep: #96702B;
+  --lx-gold-champagne: #DFC07D;
+  --lx-gold-soft: rgba(212, 175, 97, 0.24);
+  --lx-gold-light: rgba(231, 201, 134, 0.16);
+  --lx-gold-metallic: #C49A4A;
+  --lx-gold-rich: #E5C886;
+  --lx-accent-beige: #3A3023;
+  --lx-accent-sand: #544633;
+
+  --lx-text-primary: #FAF5EB;
+  --lx-text-secondary: #D8CBB8;
+  --lx-text-muted: #A49682;
+  --lx-text-heading: #FFFBF2;
+  --lx-text-gold: #E4C580;
+  --lx-text-inverse: #14110D;
+
+  --lx-border: #3B3124;
+  --lx-border-subtle: #2D251B;
+  --lx-border-active: #D4AF61;
+  --lx-border-gold: rgba(212, 175, 97, 0.48);
+  --lx-glass-bg: rgba(17, 15, 12, 0.86);
+  --lx-glass-border: rgba(212, 175, 97, 0.22);
+
+  --lx-shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.24);
+  --lx-shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.34);
+  --lx-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.44);
+  --lx-shadow-lg: 0 20px 54px rgba(0, 0, 0, 0.54);
+  --lx-glow-gold: 0 0 32px rgba(212, 175, 97, 0.16);
+
+  --bg: var(--lx-bg-primary);
+  --bg-secondary: var(--lx-bg-secondary);
+  --surface: var(--lx-surface-card);
+  --navy: var(--lx-text-heading);
+  --navy-soft: var(--lx-text-secondary);
+  --text-muted: var(--lx-text-secondary);
+  --text-subtle: var(--lx-text-muted);
+  --teal: var(--lx-text-gold);
+  --teal-hover: var(--lx-primary-light);
+  --teal-soft: rgba(212, 175, 97, 0.14);
+  --sage: var(--lx-accent-sand);
+  --sage-soft: rgba(212, 175, 97, 0.1);
+  --sage-tint: #262018;
+  --border: var(--lx-border);
+  --border-strong: rgba(212, 175, 97, 0.5);
+  --radius-card: 18px;
+}
+
+/* ── 2. Motion Keyframes (Calm, Architectural Easing) ──────────────────── */
+@keyframes lxFloatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes lxRingBreathe {
+  0%, 100% { opacity: 0.62; transform: translateY(-50%) scale(1); }
+  50% { opacity: 0.9; transform: translateY(-50%) scale(1.015); }
+}
+
+@keyframes lxGoldSweep {
+  0% { transform: translateX(-130%) skewX(-18deg); }
+  100% { transform: translateX(230%) skewX(-18deg); }
+}
+
+/* ── 3. Typography System (Playfair Display + DM Sans) ─────────────────── */
+html[data-style="luxury"] body {
+  font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--lx-bg-primary);
+  color: var(--lx-text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-style="luxury"] .brand-logo {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--lx-text-heading);
+}
+html[data-style="luxury"] .brand-dot {
+  color: var(--lx-primary);
+}
+
+html[data-style="luxury"] .hero-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.07;
+  color: var(--lx-text-heading);
+}
+html[data-style="luxury"][data-theme="light"] .hero-title .text-teal {
+  color: var(--lx-text-gold);
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+html[data-style="luxury"][data-theme="dark"] .hero-title .text-teal {
+  background: linear-gradient(120deg, #F0D69A 0%, #C89B41 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-style="luxury"] .hero-title .text-navy {
+  color: var(--lx-text-gold);
+}
+
+html[data-style="luxury"] .hero-subtitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--lx-text-secondary);
+  letter-spacing: 0.005em;
+}
+html[data-style="luxury"] .hero-desc {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--lx-text-secondary);
+  max-width: 58ch;
+  line-height: 1.75;
+}
+
+html[data-style="luxury"] .section-title,
+html[data-style="luxury"] .section-title-sm,
+html[data-style="luxury"] .bio-official-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--lx-text-heading);
+}
+html[data-style="luxury"] .section-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+}
+html[data-style="luxury"] .section-lead,
+html[data-style="luxury"] .section-subtitle-sm {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--lx-text-secondary);
+}
+
+/* ── 4. Ambient Orbs (Soft Warm Pearl Light — Zero Neon) ───────────────── */
+html[data-style="luxury"][data-theme="light"] .bg-orb-1 {
+  background: radial-gradient(circle, rgba(214, 183, 123, 0.22) 0%, transparent 70%);
+  opacity: 0.65;
+}
+html[data-style="luxury"][data-theme="light"] .bg-orb-2 {
+  background: radial-gradient(circle, rgba(233, 220, 201, 0.45) 0%, transparent 70%);
+  opacity: 0.5;
+}
+html[data-style="luxury"][data-theme="dark"] .bg-orb-1,
+html[data-style="luxury"][data-theme="dark"] .bg-orb-2 {
+  background: radial-gradient(circle, rgba(212, 175, 97, 0.14) 0%, transparent 70%);
+  opacity: 0.45;
+}
+
+/* ── 5. Sticky Glass Header & Animated Gold Nav Underline ──────────────── */
+html[data-style="luxury"] .site-header {
+  background: var(--lx-glass-bg);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--lx-glass-border);
+  box-shadow: var(--lx-shadow-xs);
+}
+html[data-style="luxury"] .nav-link {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  color: var(--lx-text-secondary);
+  position: relative;
+  transition: color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-style="luxury"] .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--lx-primary-dark), var(--lx-gold-champagne));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-style="luxury"] .nav-link:hover,
+html[data-style="luxury"] .nav-link.active {
+  color: var(--lx-text-gold);
+}
+html[data-style="luxury"] .nav-link:hover::after,
+html[data-style="luxury"] .nav-link.active::after {
+  transform: scaleX(1);
+}
+html[data-style="luxury"] .theme-toggle {
+  border-color: var(--lx-border);
+  background: var(--lx-surface-card);
+  color: var(--lx-text-heading);
+}
+html[data-style="luxury"] .theme-toggle:hover {
+  border-color: var(--lx-border-gold);
+  color: var(--lx-text-gold);
+  box-shadow: var(--lx-shadow-xs);
+}
+html[data-style="luxury"] .menu-toggle span {
+  background: var(--lx-text-heading);
+}
+
+/* ── 6. Hero Section — Warm Ivory Silk-Wave Editorial Canvas ───────────── */
+html[data-style="luxury"][data-theme="light"] .hero-section {
+  background-color: #FAF7F2;
+  background-image:
+    radial-gradient(ellipse at 78% 42%, rgba(214, 183, 123, 0.14), transparent 58%),
+    radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.55), transparent 68%),
+    url("../../assets/luxury-bg.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid var(--lx-border-subtle);
+}
+html[data-style="luxury"][data-theme="dark"] .hero-section {
+  background:
+    radial-gradient(ellipse at 78% 42%, rgba(212, 175, 97, 0.13) 0%, transparent 50%),
+    radial-gradient(ellipse at 16% 80%, rgba(168, 117, 32, 0.08) 0%, transparent 58%),
+    linear-gradient(145deg, #110F0C 0%, #191510 55%, #1E1811 100%);
+  border-bottom: 1px solid rgba(212, 175, 97, 0.2);
+}
+
+/* ── 7. Refined Gold Buttons (Subtle Sweep & Press Micro-interaction) ──── */
+html[data-style="luxury"] .btn {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  border-radius: 10px;
+  min-height: 44px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-style="luxury"] .btn:active {
+  transform: scale(0.985);
+}
+html[data-style="luxury"] .btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 224, 0.34), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+html[data-style="luxury"] .btn-primary:hover::before {
+  animation: lxGoldSweep 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-style="luxury"][data-theme="light"] .btn-primary {
+  background: linear-gradient(135deg, #956318 0%, #875515 55%, #75470D 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(112, 70, 17, 0.4);
+  box-shadow: 0 8px 22px rgba(135, 85, 21, 0.22);
+}
+html[data-style="luxury"][data-theme="light"] .btn-primary:hover {
+  background: linear-gradient(135deg, #A36E1E 0%, #805315 60%, #6B400B 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(135, 85, 21, 0.28);
+}
+html[data-style="luxury"][data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #EAD092 0%, #C89B41 100%);
+  color: #16120D;
+  border: 1px solid rgba(231, 201, 134, 0.45);
+  box-shadow: 0 8px 24px rgba(212, 175, 97, 0.24);
+}
+html[data-style="luxury"][data-theme="dark"] .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(212, 175, 97, 0.32);
+}
+
+html[data-style="luxury"][data-theme="light"] .btn-outline {
+  background: rgba(255, 253, 249, 0.72);
+  border: 1.5px solid #24211D;
+  color: #211F1C;
+}
+html[data-style="luxury"][data-theme="light"] .btn-outline:hover {
+  background: #211F1C;
+  border-color: #211F1C;
+  color: #FAF7F2;
+  transform: translateY(-2px);
+}
+html[data-style="luxury"][data-theme="dark"] .btn-outline {
+  background: rgba(33, 28, 22, 0.6);
+  border: 1.5px solid rgba(212, 175, 97, 0.5);
+  color: var(--lx-text-primary);
+}
+html[data-style="luxury"][data-theme="dark"] .btn-outline:hover {
+  background: rgba(212, 175, 97, 0.14);
+  border-color: var(--lx-primary-light);
+  color: var(--lx-primary-light);
+  transform: translateY(-2px);
+}
+
+html[data-style="luxury"] .btn:focus-visible,
+html[data-style="luxury"] .social-mini:focus-visible,
+html[data-style="luxury"] .nav-link:focus-visible,
+html[data-style="luxury"] .bio-tab:focus-visible,
+html[data-style="luxury"] .filter-pill:focus-visible,
+html[data-style="luxury"] .view-btn:focus-visible {
+  outline: 2px solid var(--lx-primary);
+  outline-offset: 2px;
+}
+
+/* Social Mini Icons */
+html[data-style="luxury"] .social-mini {
+  border-radius: 10px;
+  border: 1.25px solid var(--lx-border-gold);
+  background: rgba(255, 252, 247, 0.65);
+  color: var(--lx-text-primary);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background 240ms, border-color 240ms, color 240ms;
+}
+html[data-style="luxury"][data-theme="dark"] .social-mini {
+  background: rgba(33, 28, 22, 0.72);
+  border-color: rgba(212, 175, 97, 0.34);
+  color: var(--lx-text-primary);
+}
+html[data-style="luxury"] .social-mini:hover {
+  background: var(--lx-primary-dark);
+  border-color: var(--lx-primary-dark);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+html[data-style="luxury"][data-theme="dark"] .social-mini:hover {
+  background: var(--lx-primary);
+  border-color: var(--lx-primary);
+  color: #16120D;
+}
+
+/* ── 8. Clean Editorial Portrait Stage (Hairline Gold Ring + Offset Plate) */
+html[data-style="luxury"] .stage-sphere,
+html[data-style="luxury"] .stage-sphere-sm,
+html[data-style="luxury"] .cube-wrapper,
+html[data-style="luxury"][data-theme="light"] .hero-particles {
+  display: none !important;
+}
+html[data-style="luxury"] .stage-orbit {
+  width: 116%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  top: 50%;
+  left: -14%;
+  border: 1.5px solid var(--lx-border-gold);
+  border-radius: 50%;
+  box-shadow: none;
+  opacity: 0.78;
+  transform: translateY(-50%);
+  animation: lxRingBreathe 8s ease-in-out infinite;
+  pointer-events: none;
+}
+html[data-style="luxury"] .stage-backdrop {
+  inset: 9% 5% 0% 10%;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(241, 232, 214, 0.78), rgba(255, 253, 249, 0.85));
+  border: 1px solid rgba(198, 155, 80, 0.28);
+  box-shadow: var(--lx-shadow-lg);
+}
+html[data-style="luxury"][data-theme="dark"] .stage-backdrop {
+  background: linear-gradient(145deg, rgba(44, 37, 28, 0.88), rgba(22, 18, 13, 0.92));
+  border-color: rgba(212, 175, 97, 0.3);
+}
+html[data-style="luxury"] .stage-portrait-card {
+  border-radius: 24px;
+  border: 4px solid var(--lx-surface-primary);
+  box-shadow: 0 24px 54px rgba(72, 47, 19, 0.14);
+  overflow: hidden;
+}
+html[data-style="luxury"][data-theme="dark"] .stage-portrait-card {
+  border-color: rgba(212, 175, 97, 0.42);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.48), var(--lx-glow-gold);
+}
+html[data-style="luxury"] .stage-glass-card {
+  top: 12%;
+  right: -3%;
+  border-radius: 14px;
+  background: var(--lx-surface-primary);
+  border: 1px solid var(--lx-glass-border);
+  color: var(--lx-text-secondary);
+  box-shadow: var(--lx-shadow-md);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  animation: lxFloatGentle 7s ease-in-out infinite;
+}
+html[data-style="luxury"] .pulse-dot {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--lx-primary), var(--lx-gold-champagne));
+  box-shadow: none;
+  animation: none;
+}
+
+/* ── 9. Sections, Cards & Architectural Dividers ───────────────────────── */
+html[data-style="luxury"] .about-section {
+  background: var(--lx-surface-primary);
+  border-bottom: 1px solid var(--lx-border-subtle);
+}
+html[data-style="luxury"] .biodata-section {
+  background: var(--lx-bg-secondary);
+}
+html[data-style="luxury"] .skills-section {
+  background: var(--lx-bg-primary);
+}
+html[data-style="luxury"] .gallery-section {
+  background: var(--lx-surface-primary);
+  border-top: 1px solid var(--lx-border-subtle);
+  border-bottom: 1px solid var(--lx-border-subtle);
+}
+html[data-style="luxury"] .circle-section {
+  background: var(--lx-bg-secondary);
+}
+html[data-style="luxury"] .contact-section {
+  background: var(--lx-bg-primary);
+}
+
+html[data-style="luxury"] .biodata-card,
+html[data-style="luxury"] .skill-card,
+html[data-style="luxury"] .contact-card-shell,
+html[data-style="luxury"] .modal-card,
+html[data-style="luxury"] .circle-card,
+html[data-style="luxury"] .circle-surface {
+  background: var(--lx-surface-card);
+  border: 1px solid var(--lx-border);
+  box-shadow: var(--lx-shadow-sm);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms, box-shadow 280ms;
+}
+html[data-style="luxury"] .skill-card:hover,
+html[data-style="luxury"] .circle-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--lx-border-gold);
+  box-shadow: var(--lx-shadow-md);
+}
+
+/* Bio Data Tabs & Rows */
+html[data-style="luxury"] .bio-tab {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  color: var(--lx-text-secondary);
+  border-radius: 10px;
+  border: 1px solid transparent;
+  min-height: 44px;
+}
+html[data-style="luxury"] .bio-tab:hover {
+  color: var(--lx-text-gold);
+  background: var(--lx-surface-hover);
+}
+html[data-style="luxury"][data-theme="light"] .bio-tab.active,
+html[data-style="luxury"][data-theme="light"] .filter-pill.active,
+html[data-style="luxury"][data-theme="light"] .view-btn.active {
+  background: linear-gradient(135deg, #956318 0%, #805315 100%);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(135, 85, 21, 0.22);
+}
+html[data-style="luxury"][data-theme="dark"] .bio-tab.active,
+html[data-style="luxury"][data-theme="dark"] .filter-pill.active,
+html[data-style="luxury"][data-theme="dark"] .view-btn.active {
+  background: linear-gradient(135deg, #EAD092 0%, #C89B41 100%);
+  color: #16120D;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(212, 175, 97, 0.26);
+}
+html[data-style="luxury"] .bio-row {
+  border-bottom: 1px solid var(--lx-border-subtle);
+}
+html[data-style="luxury"] .bio-key {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--lx-text-muted);
+  font-weight: 500;
+}
+html[data-style="luxury"] .bio-val {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--lx-text-primary);
+  font-weight: 600;
+}
+
+/* Skills Icons */
+html[data-style="luxury"] .skill-icon {
+  background: var(--sage-tint);
+  color: var(--lx-text-gold);
+  border: 1px solid rgba(198, 155, 80, 0.26);
+  border-radius: 12px;
+  transition: background 240ms, color 240ms, border-color 240ms;
+}
+html[data-style="luxury"] .skill-card:hover .skill-icon {
+  background: var(--lx-primary-dark);
+  border-color: var(--lx-primary-dark);
+  color: #FFFFFF;
+}
+html[data-style="luxury"][data-theme="dark"] .skill-card:hover .skill-icon {
+  background: var(--lx-primary);
+  border-color: var(--lx-primary);
+  color: #16120D;
+}
+
+/* Gallery Subtle Zoom & Editorial Frame */
+html[data-style="luxury"] .gallery-item,
+html[data-style="luxury"] .gallery-tile {
+  border-radius: 16px;
+  border: 1px solid var(--lx-border);
+  overflow: hidden;
+  box-shadow: var(--lx-shadow-xs);
+}
+html[data-style="luxury"] .gallery-item img,
+html[data-style="luxury"] .gallery-tile img {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-style="luxury"] .gallery-item:hover img,
+html[data-style="luxury"] .gallery-tile:hover img {
+  transform: scale(1.04);
+}
+html[data-style="luxury"] .lightbox-backdrop,
+html[data-style="luxury"] .modal-backdrop {
+  background: rgba(20, 17, 13, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Contact Inputs & Form Elements */
+html[data-style="luxury"] input,
+html[data-style="luxury"] textarea,
+html[data-style="luxury"] select {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--lx-surface-primary);
+  border: 1px solid var(--lx-border);
+  color: var(--lx-text-primary);
+  border-radius: 10px;
+  transition: border-color 220ms, box-shadow 220ms;
+}
+html[data-style="luxury"] input::placeholder,
+html[data-style="luxury"] textarea::placeholder {
+  color: var(--lx-text-muted);
+}
+html[data-style="luxury"] input:focus,
+html[data-style="luxury"] textarea:focus,
+html[data-style="luxury"] select:focus {
+  border-color: var(--lx-primary);
+  box-shadow: 0 0 0 3px rgba(168, 117, 32, 0.14);
+  outline: none;
+}
+
+/* Custom Warm Scrollbar */
+html[data-style="luxury"]::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html[data-style="luxury"]::-webkit-scrollbar-track {
+  background: var(--lx-bg-secondary);
+}
+html[data-style="luxury"]::-webkit-scrollbar-thumb {
+  background: var(--lx-accent-sand);
+  border-radius: 999px;
+  border: 2px solid var(--lx-bg-secondary);
+}
+html[data-style="luxury"]::-webkit-scrollbar-thumb:hover {
+  background: var(--lx-primary);
+}
+
+/* ── 10. Editorial Espresso Footer & Floating Top Button ───────────────── */
+html[data-style="luxury"][data-theme="light"] .site-footer {
+  background: #1C1915;
+  color: #EAE2D5;
+  border-top: 2px solid #A87520;
+}
+html[data-style="luxury"][data-theme="dark"] .site-footer {
+  background: #0B0907;
+  color: #E2D8C8;
+  border-top: 1px solid rgba(212, 175, 97, 0.28);
+}
+html[data-style="luxury"] .floating-top-btn {
+  background: linear-gradient(135deg, #956318 0%, #805315 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(214, 183, 123, 0.35);
+  box-shadow: var(--lx-shadow-md);
+}
+html[data-style="luxury"][data-theme="dark"] .floating-top-btn {
+  background: linear-gradient(135deg, #EAD092 0%, #C89B41 100%);
+  color: #16120D;
+}
+
+/* ── 11. Responsive Polish (Mobile & Tablet) ───────────────────────────── */
+@media (max-width: 768px) {
+  html[data-style="luxury"] .stage-orbit {
+    width: 112%;
+    height: 106%;
+    top: -3%;
+    left: -6%;
+  }
+  html[data-style="luxury"] .stage-glass-card {
+    right: 2%;
+    top: 8%;
+  }
+  html[data-style="luxury"] .nav-link,
+  html[data-style="luxury"] .bio-tab,
+  html[data-style="luxury"] .filter-pill,
+  html[data-style="luxury"] .social-mini {
+    min-height: 44px;
+  }
+}
+
+/* ── 12. Reduced Motion Accessibility ──────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html[data-style="luxury"] .stage-orbit,
+  html[data-style="luxury"] .stage-glass-card,
+  html[data-style="luxury"] .btn-primary:hover::before {
+    animation: none !important;
+  }
+  html[data-style="luxury"] .btn,
+  html[data-style="luxury"] .nav-link,
+  html[data-style="luxury"] .nav-link::after,
+  html[data-style="luxury"] .skill-card,
+  html[data-style="luxury"] .circle-card,
+  html[data-style="luxury"] .gallery-item img,
+  html[data-style="luxury"] .gallery-tile img {
+    transition: none !important;
+  }
+}
+
+/* ── 13. Print Protection (Always Clean White A4 Bio Data Sheet) ───────── */
+@media print {
+  html[data-style="luxury"] body,
+  html[data-style="luxury"] #a4BiodataSheet {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+  html[data-style="luxury"] .stage-orbit,
+  html[data-style="luxury"] .floating-top-btn {
+    display: none !important;
+  }
+}

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Admin — Manage Content</title>
+  <link rel="icon" href="../public/assets/favicon/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../public/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../public/assets/favicon/site.webmanifest">
+  <meta name="theme-color" content="#0f6e62">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('portfolio_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Facebook-Style Split Auth Gate (Firebase Email/Password Sign In) -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-split">
+      <!-- Left Brand Column -->
+      <div class="auth-hero">
+        <div class="auth-wordmark">portfolio<span>.</span></div>
+        <p class="auth-tagline">Manage your personal story, bio data, gallery, and circle — synced live to your website.
+        </p>
+        <div class="auth-features">
+          <span class="auth-chip"><span class="chip-dot"></span>Live Firebase Sync</span>
+          <span class="auth-chip"><span class="chip-dot"></span>Auto-Hide Empty Data</span>
+          <span class="auth-chip"><span class="chip-dot"></span>1-Page A4 Bio Data</span>
+        </div>
+      </div>
+
+      <!-- Right Login Card Column -->
+      <div class="auth-card-col">
+        <div class="auth-card">
+          <form id="loginForm" class="auth-form">
+            <input id="loginEmail" type="email" placeholder="Admin email (e.g. rajdeep@bera.com)" required
+              autocomplete="email" aria-label="Admin email">
+            <div class="pw-wrap">
+              <input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password"
+                aria-label="Password">
+              <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" title="Show password">
+                <svg id="pwEyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-login" id="loginBtn">Log In</button>
+            <p class="auth-error" id="authError" role="alert"></p>
+          </form>
+
+          <div class="auth-divider"></div>
+
+          <a href="../index.html" class="btn btn-secondary-site btn-full">View Portfolio Website &rarr;</a>
+        </div>
+        <p class="auth-foot-note">Authorized admin access only &middot; Secured by Firebase Auth
+          (<code>rajarampatra-857e2</code>)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Admin Dashboard -->
+  <div class="admin-shell" id="adminShell" hidden>
+    <!-- Top Header -->
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <span class="brand">PORTFOLIO<span class="dot">.</span> <small>ADMIN</small></span>
+        <span class="save-badge" id="saveBadge">Ready</span>
+      </div>
+      <div class="admin-header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="resetBtn" title="Load built-in sample data">Load
+          Defaults</button>
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Preview Site
+          &nearr;</a>
+        <button type="button" class="btn btn-primary btn-sm" id="saveAllBtn">Save All Changes</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="admin-body">
+      <!-- Sidebar / Tabs -->
+      <aside class="admin-sidebar" aria-label="Admin sections">
+        <button type="button" class="side-tab active" data-panel="profile">Profile &amp; Hero</button>
+        <button type="button" class="side-tab" data-panel="socials">Social Media</button>
+        <button type="button" class="side-tab" data-panel="biodata">Bio Data</button>
+        <button type="button" class="side-tab" data-panel="skills">Skills</button>
+        <button type="button" class="side-tab" data-panel="gallery">Gallery</button>
+        <button type="button" class="side-tab" data-panel="circle">My Circle</button>
+        <button type="button" class="side-tab" data-panel="messages">Messages</button>
+        <button type="button" class="side-tab" data-panel="theme">Theme</button>
+      </aside>
+
+      <!-- Workspace Panels -->
+      <main class="admin-main">
+        <!-- 1. Profile & Hero -->
+        <section class="panel active" id="panel-profile">
+          <div class="panel-head">
+            <h2>Profile &amp; Hero</h2>
+            <p>Leave any field blank to automatically hide that item on your website.</p>
+          </div>
+
+          <div class="card">
+            <h3>Hero &amp; Brand</h3>
+            <div class="grid-2">
+              <div class="field"><label for="fBrand">Brand / Navbar Name</label><input id="fBrand" type="text"
+                  placeholder="YOUR NAME"></div>
+              <div class="field"><label for="fName">Full Display Name</label><input id="fName" type="text"
+                  placeholder="Your Name"></div>
+              <div class="field"><label for="fSubtitle">Tagline / Subtitle</label><input id="fSubtitle" type="text"
+                  placeholder="My story. My skills. My circle."></div>
+              <div class="field"><label for="fPortrait">Portrait Image Path / URL</label><input id="fPortrait"
+                  type="text" placeholder="https://... (profile image URL)"></div>
+              <div class="field span-2"><label for="fHeroDesc">Hero Description</label><textarea id="fHeroDesc"
+                  rows="2"></textarea></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Quick Highlights Strip (Hero)</h3>
+            <div class="grid-3">
+              <div class="field"><label for="fStat1Val">Stat 1 Value</label><input id="fStat1Val" type="text"
+                  placeholder="26 yrs"></div>
+              <div class="field"><label for="fStat2Val">Stat 2 Value</label><input id="fStat2Val" type="text"
+                  placeholder="India"></div>
+              <div class="field"><label for="fStat3Val">Stat 3 Value</label><input id="fStat3Val" type="text"
+                  placeholder="3 Langs"></div>
+              <div class="field"><label for="fStat1Lbl">Stat 1 Label</label><input id="fStat1Lbl" type="text"
+                  placeholder="Born 2000"></div>
+              <div class="field"><label for="fStat2Lbl">Stat 2 Label</label><input id="fStat2Lbl" type="text"
+                  placeholder="Your City"></div>
+              <div class="field"><label for="fStat3Lbl">Stat 3 Label</label><input id="fStat3Lbl" type="text"
+                  placeholder="EN · HI · TE"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>About &amp; Contact Info</h3>
+            <div class="grid-2">
+              <div class="field span-2"><label for="fAboutLead">About Bio Paragraph</label><textarea id="fAboutLead"
+                  rows="3"></textarea></div>
+              <div class="field"><label for="fProfession">Profession</label><input id="fProfession" type="text"
+                  placeholder="Software Engineer &amp; Designer"></div>
+              <div class="field"><label for="fLocation">Location (City, Country)</label><input id="fLocation"
+                  type="text" placeholder="Your City, India"></div>
+              <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email"
+                  placeholder="hello@example.com"></div>
+              <div class="field"><label for="fPhone">Phone</label><input id="fPhone" type="text"
+                  placeholder="+91 98765 43210"></div>
+              <div class="field"><label for="fWhatsapp">WhatsApp Number (digits only)</label><input id="fWhatsapp"
+                  type="text" placeholder="919876543210"></div>
+              <div class="field"><label for="fAddress">Street Address</label><input id="fAddress" type="text"
+                  placeholder="123 Green Park Avenue"></div>
+              <div class="field span-2"><label for="fMapQuery">Google Maps Search Query (leave empty to hide
+                  map)</label><input id="fMapQuery" type="text" placeholder="Hyderabad,India"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Social Media -->
+        <section class="panel" id="panel-socials" hidden>
+          <div class="panel-head row-head">
+            <div>
+              <h2>Social Media</h2>
+              <p>Add, edit, or delete social links. Empty platforms auto-hide on the site.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addSocialBtn">+ Add Social</button>
+          </div>
+          <div id="socialsList" class="repeat-list"></div>
+        </section>
+
+        <!-- 3. Bio Data -->
+        <section class="panel" id="panel-biodata" hidden>
+          <div class="panel-head">
+            <h2>Bio Data</h2>
+            <p>Manage Personal, Family, Education, Career &amp; Contact records. Empty tabs hide automatically.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>1. Personal Details</h3><button type="button" class="btn btn-outline btn-sm" id="addPersonalBtn">+ Add
+                Field</button>
+            </div>
+            <div id="personalList" class="repeat-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>2. Family Details</h3><button type="button" class="btn btn-outline btn-sm" id="addFamilyBtn">+ Add
+                Field</button>
+            </div>
+            <div id="familyList" class="repeat-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>3. Education Table</h3><button type="button" class="btn btn-outline btn-sm" id="addEducationBtn">+ Add
+                Row</button>
+            </div>
+            <div id="educationList" class="repeat-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>4. Career / Experience Table</h3><button type="button" class="btn btn-outline btn-sm"
+                id="addCareerBtn">+ Add Row</button>
+            </div>
+            <div id="careerList" class="repeat-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>5. Bio Data Contact &amp; Address</h3><button type="button" class="btn btn-outline btn-sm"
+                id="addBioContactBtn">+ Add Field</button>
+            </div>
+            <div id="bioContactList" class="repeat-list"></div>
+          </div>
+        </section>
+
+        <!-- 4. Skills (Universal Dynamic Manager) -->
+        <section class="panel" id="panel-skills" hidden>
+          <div class="panel-head row-head">
+            <div>
+              <h2>Skills &amp; Strengths</h2>
+              <p>Manage skills, categories, Lucide icons, templates, drag-drop order &amp; display style.</p>
+            </div>
+            <div class="sk-head-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="skOpenCatalogBtn">Browse Catalog</button>
+              <button type="button" class="btn btn-outline btn-sm" id="skOpenTemplatesBtn">Templates</button>
+              <button type="button" class="btn btn-outline btn-sm" id="skOpenDisplayBtn">Display</button>
+              <button type="button" class="btn btn-primary btn-sm" id="addSkillBtn">+ Add Skill</button>
+            </div>
+          </div>
+
+          <!-- Search + Filters -->
+          <div class="sk-toolbar">
+            <div class="sk-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="search" id="skSearchInput" placeholder="Search skills or categories...">
+            </div>
+            <select id="skCategoryFilter" class="sk-select" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+
+          <div class="sk-type-pills" id="skTypePills" role="tablist" aria-label="Filter by skill type">
+            <button type="button" class="sk-pill active" data-type="all">All Skills</button>
+            <button type="button" class="sk-pill" data-type="technical">Technical</button>
+            <button type="button" class="sk-pill" data-type="professional">Professional</button>
+            <button type="button" class="sk-pill" data-type="personal">Personal</button>
+            <button type="button" class="sk-pill" data-type="hobby">Hobbies</button>
+            <button type="button" class="sk-pill" data-type="other">Other</button>
+          </div>
+
+          <!-- Bulk Actions Bar (appears when items selected) -->
+          <div class="sk-bulk-bar" id="skBulkBar" hidden>
+            <span id="skBulkCount">0 selected</span>
+            <div class="sk-bulk-btns">
+              <button type="button" class="btn btn-outline btn-sm" id="skBulkShowBtn">Show</button>
+              <button type="button" class="btn btn-outline btn-sm" id="skBulkHideBtn">Hide</button>
+              <button type="button" class="btn btn-danger btn-sm" id="skBulkDeleteBtn">Delete</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="skBulkClearBtn">Clear</button>
+            </div>
+          </div>
+
+          <!-- Drag-and-drop Skill Cards List -->
+          <div id="skillsList" class="sk-list"></div>
+
+          <div class="sk-footer-meta">
+            <span id="skSummaryText">0 skills</span>
+            <span class="sk-hint">Drag handle &#8942;&#8942; to reorder &middot; Click Save All Changes to
+              publish</span>
+          </div>
+        </section>
+
+        <!-- 5. Gallery -->
+        <section class="panel" id="panel-gallery" hidden>
+          <div class="panel-head row-head">
+            <div>
+              <h2>Life in Pictures (Gallery)</h2>
+              <p>The first 3 show normally and the 4th shows the automatic <strong>+N</strong> overlay.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addGalleryBtn">+ Add Photo</button>
+          </div>
+          <div id="galleryList" class="repeat-list"></div>
+        </section>
+
+        <!-- 6. My Circle -->
+        <section class="panel" id="panel-circle" hidden>
+          <div class="panel-head row-head">
+            <div>
+              <h2>My Circle (Friends &amp; Family)</h2>
+              <p>Add portrait path/URL, name, relation, group, and description.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addCircleBtn">+ Add Person</button>
+          </div>
+          <div id="circleList" class="repeat-list"></div>
+        </section>
+
+        <!-- 7. Messages -->
+        <section class="panel" id="panel-messages" hidden>
+          <div class="panel-head row-head">
+            <div>
+              <h2>Incoming Messages</h2>
+              <p>Messages submitted from the <strong>Let's connect</strong> form in Firestore.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="refreshMessagesBtn">Refresh</button>
+          </div>
+          <div id="messagesList" class="repeat-list"></div>
+        </section>
+        <!-- 8. Theme Settings -->
+        <section class="panel" id="panel-theme" hidden>
+          <div class="panel-head">
+            <h2>Theme &amp; Appearance</h2>
+            <p>Choose your portfolio's visual theme and manage Light / Dark mode settings. Click <strong>Save All Changes</strong> to publish live.</p>
+          </div>
+
+          <div class="card">
+            <h3>Default Mode</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="thDefaultMode">Starting Mode for Visitors</label>
+                <select id="thDefaultMode">
+                  <option value="dark">Dark Mode</option>
+                  <option value="light">Light Mode</option>
+                  <option value="system">Auto (Match Device)</option>
+                </select>
+              </div>
+              <div class="field th-toggle-field">
+                <label class="sk-check th-toggle-label">
+                  <input type="checkbox" id="thAllowToggle" checked>
+                  <span>Allow visitors to switch Light / Dark</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Portfolio Visual Theme</h3>
+            <div class="theme-picker-grid" id="themePickerGrid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Selective Load Defaults Modal -->
+  <div class="modal-backdrop" id="defaultsModal" role="dialog" aria-modal="true" aria-labelledby="defaultsModalTitle"
+    hidden>
+    <div class="modal-box">
+      <div class="modal-box-head">
+        <div>
+          <h3 id="defaultsModalTitle">Load Default Data</h3>
+          <p>Choose only the sections you want to replace with sample defaults. Unchecked sections stay untouched.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeDefaultsModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-quick-row">
+        <button type="button" class="btn btn-outline btn-sm" id="defaultsSelectAll">Select All</button>
+        <button type="button" class="btn btn-outline btn-sm" id="defaultsSelectNone">Clear All</button>
+      </div>
+
+      <div class="defaults-checklist" id="defaultsChecklist"></div>
+
+      <div class="modal-box-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="cancelDefaultsBtn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="applyDefaultsBtn" disabled>Load Selected</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skill Add / Edit Modal -->
+  <div class="modal-backdrop" id="skillEditorModal" role="dialog" aria-modal="true" aria-labelledby="skModalTitle"
+    hidden>
+    <div class="modal-box modal-lg">
+      <div class="modal-box-head">
+        <div>
+          <h3 id="skModalTitle">Add Skill</h3>
+          <p>Only the title is required. Optional details stay hidden unless enabled.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="skCloseEditorBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="skEditorForm" class="sk-editor-form">
+        <div class="sk-icon-preview-row">
+          <button type="button" class="sk-icon-btn" id="skPickIconBtn" title="Change icon">
+            <span id="skEditorIconPreview"></span>
+          </button>
+          <div class="sk-icon-meta">
+            <strong id="skEditorIconLabel">sparkles</strong>
+            <div class="sk-icon-rec" id="skIconRecs"></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="skOpenIconPickerBtn">Choose Icon</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field"><label for="skTitle">Skill Title *</label><input id="skTitle" type="text" required
+              placeholder="e.g. UI/UX Design"></div>
+          <div class="field"><label for="skType">Skill Type</label>
+            <select id="skType">
+              <option value="technical">Technical</option>
+              <option value="professional" selected>Professional</option>
+              <option value="personal">Personal Strength</option>
+              <option value="hobby">Hobby</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field span-2"><label for="skDesc">Short Description</label><input id="skDesc" type="text"
+              placeholder="Concise one-line description"></div>
+          <div class="field"><label for="skCategory">Category</label><input id="skCategory" type="text"
+              list="skCategoryDatalist" placeholder="Select or type custom category"></div>
+          <datalist id="skCategoryDatalist"></datalist>
+          <div class="field"><label for="skSubcategory">Subcategory (Optional)</label><input id="skSubcategory"
+              type="text" placeholder="Optional"></div>
+        </div>
+
+        <div class="sk-toggle-row">
+          <label class="sk-check"><input type="checkbox" id="skVisible" checked> <span>Visible on
+              portfolio</span></label>
+          <label class="sk-check"><input type="checkbox" id="skFeatured"> <span>Featured skill</span></label>
+        </div>
+
+        <details class="sk-optional-details">
+          <summary>Optional details (proficiency, experience, link)</summary>
+          <div class="grid-3">
+            <div class="field"><label for="skProficiency">Proficiency (0–100%)</label><input id="skProficiency"
+                type="number" min="0" max="100" placeholder="Optional"></div>
+            <div class="field"><label for="skExperience">Years of Experience</label><input id="skExperience" type="text"
+                placeholder="e.g. 3 yrs"></div>
+            <div class="field"><label for="skLink">Certificate / Link</label><input id="skLink" type="url"
+                placeholder="https://..."></div>
+          </div>
+        </details>
+
+        <div class="modal-box-foot">
+          <button type="button" class="btn btn-outline btn-sm" id="skCancelEditorBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Skill</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Searchable Lucide Icon Picker Modal -->
+  <div class="modal-backdrop" id="iconPickerModal" role="dialog" aria-modal="true" aria-labelledby="iconPickerTitle"
+    hidden>
+    <div class="modal-box modal-xl">
+      <div class="modal-box-head">
+        <div>
+          <h3 id="iconPickerTitle">Choose Icon</h3>
+          <p id="iconPickerSubtitle">Browse all Lucide icons, search by keyword, or upload a custom SVG/PNG.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeIconPickerBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="sk-toolbar">
+        <div class="sk-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="iconSearchInput" placeholder="Search 1,500+ icons (e.g. code, heart, food, farm)...">
+        </div>
+        <label class="btn btn-outline btn-sm sk-upload-lbl">
+          <span>Upload SVG / PNG</span>
+          <input type="file" id="customIconUpload" accept=".svg,image/svg+xml,image/png,image/webp" hidden>
+        </label>
+      </div>
+
+      <div class="sk-type-pills" id="iconFilterPills">
+        <button type="button" class="sk-pill active" data-icfilter="all">All Icons</button>
+        <button type="button" class="sk-pill" data-icfilter="recent">Recent</button>
+        <button type="button" class="sk-pill" data-icfilter="favorites">Favorites</button>
+        <button type="button" class="sk-pill" data-icfilter="recommended">Recommended</button>
+      </div>
+
+      <div class="icon-grid" id="iconGrid" role="group" aria-label="Lucide icon choices"></div>
+
+      <div class="modal-box-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="cancelIconPickerBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal Catalog Browser Modal -->
+  <div class="modal-backdrop" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle"
+    hidden>
+    <div class="modal-box modal-xl">
+      <div class="modal-box-head">
+        <div>
+          <h3 id="catalogModalTitle">Universal Skill Catalog</h3>
+          <p>22 categories &middot; 350+ ready-to-use skills. Click any skill to add (duplicates skipped automatically).
+          </p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCatalogModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="sk-toolbar">
+        <div class="sk-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="catalogSearchInput" placeholder="Search catalog skills...">
+        </div>
+        <select id="catalogCategoryFilter" class="sk-select" aria-label="Filter catalog category"></select>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+  </div>
+
+  <!-- Skill Templates Modal -->
+  <div class="modal-backdrop" id="templatesModal" role="dialog" aria-modal="true" aria-labelledby="templatesModalTitle"
+    hidden>
+    <div class="modal-box modal-lg">
+      <div class="modal-box-head">
+        <div>
+          <h3 id="templatesModalTitle">Skill Templates</h3>
+          <p>Select one or more templates to import tailored skill bundles (duplicates automatically skipped).</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeTemplatesModalBtn"
+          aria-label="Close">&times;</button>
+      </div>
+      <div class="templates-grid" id="templatesGrid"></div>
+      <div class="modal-box-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="cancelTemplatesBtn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="importTemplatesBtn" disabled>Import Selected</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Display Settings Modal -->
+  <div class="modal-backdrop" id="displayModal" role="dialog" aria-modal="true" aria-labelledby="displayModalTitle"
+    hidden>
+    <div class="modal-box">
+      <div class="modal-box-head">
+        <div>
+          <h3 id="displayModalTitle">Skills Display Settings</h3>
+          <p>Configure how Skills &amp; Strengths appear on your public portfolio.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeDisplayModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="grid-2">
+        <div class="field span-2"><label for="cfgLayout">Presentation Style</label>
+          <select id="cfgLayout">
+            <option value="cards">Icon Card Grid (Default)</option>
+            <option value="compact">Compact Skill Grid</option>
+            <option value="list">Icon &amp; Text List</option>
+            <option value="categories">Category-Based Sections</option>
+            <option value="chips">Skill Chips / Tags</option>
+          </select>
+        </div>
+        <div class="field"><label for="cfgColsDesktop">Desktop Columns</label><input id="cfgColsDesktop" type="number"
+            min="2" max="8" value="6"></div>
+        <div class="field"><label for="cfgColsTablet">Tablet Columns</label><input id="cfgColsTablet" type="number"
+            min="1" max="5" value="3"></div>
+        <div class="field span-2"><label for="cfgColsMobile">Mobile Columns</label><input id="cfgColsMobile"
+            type="number" min="1" max="3" value="2"></div>
+      </div>
+      <div class="sk-toggle-col">
+        <label class="sk-check"><input type="checkbox" id="cfgShowProf"> <span>Show proficiency bars</span></label>
+        <label class="sk-check"><input type="checkbox" id="cfgShowExp"> <span>Show years of experience</span></label>
+        <label class="sk-check"><input type="checkbox" id="cfgShowFeat" checked> <span>Highlight featured
+            skills</span></label>
+        <label class="sk-check"><input type="checkbox" id="cfgCollapsible"> <span>Collapsible category
+            groups</span></label>
+      </div>
+      <div class="modal-box-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="cancelDisplayBtn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="applyDisplayBtn">Apply Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Undo Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="admin.js"></script>
+</body>
+
+</html>
